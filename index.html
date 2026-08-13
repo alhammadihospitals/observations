@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="استبيان الملاحظات — مستشفيات الحمادي | إدارة استقطاب الكفاءات الطبية">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="استبيان الملاحظات — مستشفيات الحمادي">
+<meta property="og:description" content="شاركنا ملاحظاتك التشغيلية والتنظيمية لدعم التحسين المستمر.">
+<meta property="og:type" content="website">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>استبيان الملاحظات | Observations Survey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   Al Hammadi Hospitals — Observations Survey
+   الحقول = حقول النموذج الأصلي + مقترحات ملف مها الثمانية فقط.
+   ============================================================ */
+:root{
+  /* ألوان الهوية الرسمية — مأخوذة من ملف الشعار Logo alhammadi hospital.svg */
+  --brand:#0066B0;        /* الأزرق الأساسي  */
+  --brand-light:#86B5E2;  /* الأزرق الفاتح   */
+  --navy:#004C85; --navy-700:#0066B0; --blue:#0066B0; --blue-600:#00589A;
+  --blue-050:#EAF3FA; --blue-100:#CFE3F5;
+  --bg:#F3F8FC; --card:#FFFFFF; --line:#D8E5F1;
+  --ink:#10293F; --ink-2:#4A5F79; --ink-3:#7387A0;
+  --red:#C62828; --red-bg:#FDECEC;
+  --amber:#B26A00; --amber-bg:#FFF4E0;
+  --green:#1B7A44; --green-bg:#E7F5EC;
+  --r:12px; --r-lg:18px;
+  --sh-1:0 1px 2px rgba(0,76,133,.06), 0 1px 3px rgba(0,76,133,.05);
+  --sh-2:0 4px 14px rgba(0,76,133,.08);
+  --sh-3:0 12px 32px rgba(0,76,133,.12);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;
+  font-family:"IBM Plex Sans Arabic","Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+html[dir="ltr"] body{font-family:"Inter","IBM Plex Sans Arabic",system-ui,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 56px}
+
+.hh-logo{display:block;height:42px;width:auto;color:var(--brand)}
+@media(max-width:520px){.hh-logo{height:32px}}
+.lang{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px;box-shadow:var(--sh-1)}
+.lang button{border:0;background:transparent;color:var(--ink-2);font:inherit;font-size:13px;font-weight:600;
+  padding:7px 16px;border-radius:999px;cursor:pointer;min-height:36px;transition:.18s}
+.lang button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.lang button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+
+
+/* ===================== ترويسة الهوية ===================== */
+:root{ --band:#33529C; --band-dark:#243D77; --band-rule:#7FA8DE; }
+
+.wrap{max-width:900px;margin:0 auto;padding:0 0 0;overflow:hidden;
+  border-radius:var(--r-lg);box-shadow:var(--sh-2);background:#fff}
+.inner{padding:0 26px 30px}
+
+.langbar{display:flex;justify-content:flex-end;padding:12px 26px;background:#fff}
+.lang{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px;box-shadow:var(--sh-1)}
+.lang button{border:0;background:transparent;color:var(--ink-2);font:inherit;font-size:13px;font-weight:700;
+  letter-spacing:.5px;padding:7px 16px;min-width:52px;border-radius:999px;cursor:pointer;min-height:36px;transition:.18s}
+.lang button[aria-pressed="true"]{background:var(--band);color:#fff}
+.lang button:focus-visible{outline:3px solid var(--band);outline-offset:2px}
+
+.band{background:var(--band);color:#fff;padding:26px}
+.band-in{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.band-txt .org{display:block;font-size:13.5px;font-weight:600;color:#CBD9F2;margin-bottom:2px}
+.band-txt h1{margin:0;font-size:clamp(22px,3.4vw,30px);font-weight:700;letter-spacing:-.2px}
+.band-txt .sub{display:block;font-size:13px;font-weight:600;color:#CBD9F2;margin-top:3px;
+  direction:ltr;text-align:start}
+html[dir="rtl"] .band-txt .sub{text-align:right}
+.logo-card{background:#fff;border-radius:14px;padding:14px 22px;box-shadow:0 3px 14px rgba(0,0,0,.14);flex:none}
+.logo-card .hh-logo{height:34px;color:var(--brand)}
+.band-rule{height:5px;background:var(--band-rule)}
+
+.intro{padding:26px 26px 4px}
+.intro p{margin:0 0 12px;font-size:15px;line-height:1.85;color:var(--ink-2)}
+.intro .lead{color:var(--ink);font-weight:600}
+
+/* ===================== التذييل ===================== */
+.hh-foot{margin-top:28px}
+.foot-bar{background:var(--band-dark);border-top:1px solid var(--line);color:#B9C9E8;padding:14px 26px;text-align:center;font-size:11.5px;line-height:1.85}
+.foot-bar p{margin:0}
+
+@media(max-width:560px){
+  body{background:#fff}
+  .wrap{border-radius:0;box-shadow:none}
+  .inner{padding:0 14px 24px}
+  .band{padding:20px 16px}
+  .band-in{gap:14px}
+  .logo-card{padding:10px 16px}
+  .logo-card .hh-logo{height:26px}
+  .intro{padding:20px 16px 2px}
+  .langbar{padding:10px 16px}
+  }
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:none;padding:22px 0 0;margin-top:6px;border-width:0;border-top:1px solid var(--line-2, #E8F0F8)}
+.card > h2{margin:0 0 18px;font-size:17px;font-weight:700;color:var(--band);display:flex;align-items:center;gap:10px}
+.step-no{width:26px;height:26px;border-radius:8px;background:var(--blue-050);color:var(--blue-600);
+  display:grid;place-items:center;font-size:13px;font-weight:700;flex:none}
+
+.grid{display:grid;gap:16px}
+@media(min-width:660px){ .grid.two{grid-template-columns:1fr 1fr} }
+label.lbl{display:block;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:7px}
+.req{color:var(--red);font-weight:700;margin-inline-start:3px}
+.opt{color:var(--ink-3);font-weight:500;font-size:12.5px;margin-inline-start:5px}
+input[type=text],select,textarea{width:100%;font:inherit;font-size:15px;color:var(--ink);background:#fff;
+  border:1.5px solid var(--line);border-radius:var(--r);padding:12px 14px;min-height:48px;transition:.15s}
+textarea{min-height:110px;resize:vertical;line-height:1.7}
+select{appearance:none;cursor:pointer;padding-inline-start:40px;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%234A5F79' stroke-width='2.5' stroke-linecap='round'><path d='M6 9l6 6 6-6'/></svg>");
+  background-repeat:no-repeat;background-position:left 14px center}
+html[dir="ltr"] select{background-position:right 14px center;padding-inline-start:14px;padding-inline-end:40px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(0,102,176,.14)}
+input::placeholder,textarea::placeholder{color:#9AABC0}
+.err-txt{display:none;color:var(--red);font-size:13px;font-weight:600;margin-top:6px}
+.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--red);background:var(--red-bg)}
+.field.invalid .err-txt{display:block}
+.counter{text-align:end;font-size:12px;color:var(--ink-3);margin-top:4px}
+
+.types{display:grid;gap:10px}
+@media(min-width:660px){ .types{grid-template-columns:1fr 1fr} }
+.type-opt{display:flex;align-items:flex-start;gap:11px;border:1.5px solid var(--line);border-radius:var(--r);
+  padding:13px 14px;cursor:pointer;background:#fff;transition:.15s;min-height:52px}
+.type-opt:hover{border-color:var(--blue);background:var(--blue-050)}
+.type-opt input{width:20px;height:20px;accent-color:var(--blue);margin:2px 0 0;flex:none;cursor:pointer}
+.type-opt span{font-size:14.5px;font-weight:500;line-height:1.5}
+.type-opt.on{border-color:var(--blue);background:var(--blue-050);box-shadow:0 0 0 3px rgba(0,102,176,.10)}
+.type-opt:focus-within{outline:3px solid rgba(0,102,176,.35);outline-offset:1px}
+
+.detail{border:1.5px solid var(--blue-100);border-inline-start:5px solid var(--blue);border-radius:var(--r-lg);
+  background:linear-gradient(180deg,#FBFDFF,#fff);padding:20px;margin-top:14px;box-shadow:var(--sh-1)}
+.detail > header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.detail > header h3{margin:0;font-size:15.5px;font-weight:700;color:var(--band)}
+.tag{font-size:11.5px;font-weight:700;letter-spacing:.4px;background:var(--blue-050);color:var(--blue-600);padding:4px 10px;border-radius:6px}
+
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--line);background:#fff;border-radius:999px;
+  padding:9px 15px;font-size:13.5px;font-weight:600;color:var(--ink-2);cursor:pointer;transition:.15s;min-height:42px}
+.chip .dot{width:9px;height:9px;border-radius:50%;background:currentColor;opacity:.55}
+.chip input:checked + span{border-color:currentColor}
+.chip.p-urgent input:checked + span{background:var(--red-bg);color:var(--red);border-color:var(--red)}
+.chip.p-medium input:checked + span{background:var(--amber-bg);color:var(--amber);border-color:var(--amber)}
+.chip.p-low    input:checked + span{background:var(--green-bg);color:var(--green);border-color:var(--green)}
+.chip.plain    input:checked + span{background:var(--blue-050);color:var(--blue-600);border-color:var(--blue)}
+.chip input:focus-visible + span{outline:3px solid rgba(0,102,176,.4);outline-offset:2px}
+
+.drop{border:2px dashed var(--blue-100);border-radius:var(--r);background:#FBFDFF;padding:18px;text-align:center;cursor:pointer;transition:.15s}
+.drop:hover{border-color:var(--blue);background:var(--blue-050)}
+.drop input{display:none}
+.drop .t{font-size:14px;font-weight:600;color:var(--blue-600)}
+.drop .s{font-size:12.5px;color:var(--ink-3);margin-top:3px}
+.files{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.thumb{position:relative;width:74px;height:74px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb.is-doc{width:150px;height:74px;background:#FBFDFF}
+.thumb .doc{height:100%;padding:8px 10px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.thumb .doc b{font-size:10.5px;font-weight:800;letter-spacing:.6px;color:var(--dc)}
+.thumb .doc em{font-style:normal;font-size:11.5px;font-weight:600;color:var(--ink);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:118px;direction:ltr;text-align:start}
+.thumb .doc small{font-size:10.5px;color:var(--ink-3);direction:ltr;text-align:start;display:block}
+.thumb button{position:absolute;top:3px;inset-inline-end:3px;width:22px;height:22px;border-radius:50%;border:0;
+  background:rgba(0,76,133,.82);color:#fff;font-size:13px;line-height:1;cursor:pointer}
+
+.actions{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{border:0;border-radius:var(--r);font:inherit;font-size:16px;font-weight:700;cursor:pointer;padding:15px 30px;
+  min-height:54px;transition:.18s;display:inline-flex;align-items:center;gap:9px;justify-content:center}
+.btn.primary{background:var(--band);color:#fff;box-shadow:var(--sh-2);flex:1;min-width:240px}
+.btn.primary:hover{background:var(--band-dark);transform:translateY(-1px);box-shadow:var(--sh-3)}
+.btn.ghost{background:#fff;color:var(--ink-2);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--blue);color:var(--blue-600)}
+.btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+.summary{display:none;margin-top:16px;border:1.5px solid var(--red);background:var(--red-bg);border-radius:var(--r);padding:14px 16px}
+.summary.show{display:block}
+.summary h4{margin:0 0 8px;font-size:14px;color:var(--red);font-weight:700}
+.summary ul{margin:0;padding-inline-start:20px;font-size:13.5px;color:#8C1F1F}
+.summary a{color:#8C1F1F;font-weight:600}
+
+.done{display:none;text-align:center;padding:48px 24px}
+.done.show{display:block}
+.done .ck{width:74px;height:74px;border-radius:50%;background:var(--green-bg);color:var(--green);display:grid;place-items:center;margin:0 auto 18px;font-size:36px}
+.done h2{margin:0 0 8px;color:var(--band);font-size:22px}
+.done p{margin:0 auto;color:var(--ink-2);max-width:52ch;font-size:14.5px}
+.att-state{max-width:46ch;margin:14px auto 0;border-radius:var(--r);padding:11px 16px;
+  font-size:13.5px;font-weight:600;line-height:1.6;border:1px solid}
+.att-state.ok  {background:var(--green-bg);color:var(--green);border-color:#BFE3CD}
+.att-state.warn{background:var(--amber-bg);color:var(--amber);border-color:#EFD8AC}
+.att-state.bad {background:var(--red-bg);  color:var(--red);  border-color:#F3C9C9}
+.ref{display:inline-block;margin-top:16px;background:var(--blue-050);border:1px dashed var(--brand);color:var(--navy);
+  border-radius:var(--r);padding:11px 22px;font-weight:700;font-size:15px;letter-spacing:.5px}
+
+footer.legal{margin-top:26px;text-align:center;font-size:12.5px;color:var(--ink-3)}
+
+@media(max-width:520px){
+  .wrap{padding:14px 12px 44px}
+  .card{padding:18px 16px;border-radius:var(--r)}
+    .btn.primary{width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ============================================================================
+   إعادة الكسوة إلى التصميم الأصلي — بطاقة زرقاء متدرجة ونصوص بيضاء
+   (اللون أُعمِّق قليلاً ليجتاز معيار التباين WCAG AA مع بقاء نفس المظهر)
+   ============================================================================ */
+:root{
+  --sheet-1:#4276B8; --sheet-2:#356CAF; --sheet-3:#2A66A8;
+  --on-blue:#FFFFFF; --on-blue-soft:#DCE9F7;
+  --veil:rgba(255,255,255,.14); --veil-2:rgba(255,255,255,.20);
+  --veil-line:rgba(255,255,255,.34);
+  --cta:#14538F; --cta-hover:#0E447A;
+}
+body{background:linear-gradient(180deg,#E9F1FB 0%,#F4F9FD 60%)}
+
+.wrap{position:relative;max-width:980px;margin:26px auto;padding:0;overflow:visible;
+  background:linear-gradient(150deg,var(--sheet-1) 0%,var(--sheet-2) 48%,var(--sheet-3) 100%);
+  border-radius:26px;box-shadow:0 18px 46px rgba(20,60,110,.24)}
+
+/* شريط اللغة داخل البطاقة أعلى اليسار */
+.langbar{position:absolute;top:22px;inset-inline-end:24px;inset-inline-start:auto;padding:0;background:none;z-index:5}
+.lang{background:var(--veil);border:1px solid var(--veil-line);box-shadow:none;backdrop-filter:blur(4px)}
+.lang button{color:#EAF2FC}
+.lang button[aria-pressed="true"]{background:#fff;color:var(--sheet-3)}
+.lang button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+
+/* الترويسة: الشعار يمين، العنوان في الوسط */
+.band{background:none;padding:22px 26px 4px}
+.band-in{flex-direction:column-reverse;align-items:stretch;gap:14px}
+.logo-card{align-self:flex-start;background:#fff;border-radius:16px;padding:12px 20px;
+  box-shadow:0 4px 14px rgba(0,0,0,.16)}
+.logo-card .hh-logo{height:36px;color:var(--brand)}
+.band-txt{text-align:center}
+.band-txt .org{color:var(--on-blue-soft);font-size:13px}
+.band-txt h1{color:var(--on-blue);font-size:clamp(24px,3.6vw,32px)}
+.band-txt .sub{color:var(--on-blue-soft);text-align:center}
+html[dir="rtl"] .band-txt .sub{text-align:center}
+.band-rule{display:none}
+
+/* التمهيد داخل صندوق شفاف */
+.intro{padding:8px 26px 0}
+.intro p{background:var(--veil);border:1px solid var(--veil-line);border-radius:16px;
+  padding:18px 22px;color:var(--on-blue);text-align:center;font-size:15px;line-height:1.85;margin:0}
+
+.inner{padding:0 26px 30px}
+
+/* الأقسام */
+.card{background:none;border:0;box-shadow:none;padding:22px 0 0;margin-top:8px}
+.card > h2{color:var(--on-blue);font-size:18px}
+.step-no{background:var(--veil-2);color:#fff}
+
+/* الحقول */
+label.lbl{color:var(--on-blue)}
+.opt{color:var(--on-blue-soft)}
+.req{color:#FFC9C9}
+input[type=text],select,textarea{background:#FBFDFF;border-color:transparent;color:var(--ink);
+  box-shadow:0 1px 2px rgba(0,0,0,.08)}
+input:focus,select:focus,textarea:focus{border-color:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.45)}
+.counter{color:var(--on-blue-soft)}
+.err-txt{color:#FFD2D2}
+.field.invalid input,.field.invalid select,.field.invalid textarea{background:#FFF1F1;border-color:#FF9B9B}
+
+/* أنواع الملاحظات */
+.type-opt{background:var(--veil);border-color:var(--veil-line);color:var(--on-blue)}
+.type-opt:hover{background:var(--veil-2);border-color:#fff}
+.type-opt.on{background:rgba(255,255,255,.26);border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.22)}
+.type-opt input{accent-color:#fff}
+.type-opt span{color:var(--on-blue)}
+
+/* تفاصيل كل نوع */
+.detail{background:rgba(255,255,255,.13);border:1px solid var(--veil-line);
+  border-inline-start:5px solid #fff;box-shadow:none}
+.detail > header h3{color:var(--on-blue)}
+.tag{background:var(--veil-2);color:#fff}
+
+/* الشرائح */
+.chip span{background:rgba(255,255,255,.92);border-color:transparent;color:#33507A}
+.chip input:checked + span{box-shadow:0 0 0 3px rgba(255,255,255,.5)}
+.chip input:focus-visible + span{outline:3px solid #fff;outline-offset:2px}
+
+/* المرفقات */
+.drop{background:rgba(255,255,255,.10);border-color:var(--veil-line)}
+.drop:hover{background:rgba(255,255,255,.18);border-color:#fff}
+.drop .t{color:#fff}
+.drop .s{color:var(--on-blue-soft)}
+.thumb{border-color:var(--veil-line);background:rgba(255,255,255,.9)}
+.thumb.is-doc{background:rgba(255,255,255,.92)}
+
+/* الأزرار */
+.btn.primary{background:var(--cta);box-shadow:0 6px 18px rgba(0,30,70,.28)}
+.btn.primary:hover{background:var(--cta-hover)}
+.btn.ghost{background:var(--veil);border-color:var(--veil-line);color:#fff}
+.btn.ghost:hover{background:var(--veil-2);border-color:#fff;color:#fff}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+/* ملخص الأخطاء */
+.summary{background:rgba(255,235,235,.96);border-color:#E58A8A}
+
+/* شاشة الشكر */
+.done{color:var(--on-blue)}
+.done h2{color:#fff}
+.done p{color:var(--on-blue-soft)}
+.done .ck{background:rgba(255,255,255,.92)}
+.ref{background:var(--veil-2);border-color:#fff;color:#fff}
+.att-state.ok{background:rgba(231,245,236,.95)}
+.att-state.warn{background:rgba(255,244,224,.95)}
+.att-state.bad{background:rgba(253,236,236,.96)}
+
+/* التذييل داخل البطاقة */
+.hh-foot{margin-top:0}
+.foot-bar{background:rgba(0,30,66,.30);border-top:1px solid var(--veil-line);color:#DCE9F7;
+  border-radius:0 0 26px 26px}
+
+@media(max-width:560px){
+  body{background:linear-gradient(180deg,#E9F1FB,#F4F9FD)}
+  .wrap{margin:0;border-radius:0;box-shadow:none}
+  .foot-bar{border-radius:0}
+  .langbar{top:16px;inset-inline-end:14px;inset-inline-start:auto}
+  .band{padding:18px 16px 4px}
+  .logo-card{padding:9px 14px}
+  .logo-card .hh-logo{height:27px}
+  .intro{padding:6px 16px 0}
+  .intro p{padding:14px 16px;font-size:14px}
+  .inner{padding:0 16px 24px}
+}
+
+
+/* علامة مائية: أيقونة الحمادي كاملة خلف الاستبيان بالكامل */
+.wrap::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20163.93%20145.71%22%20fill%3D%22%23ffffff%22%3E%3Cg%3E%20%3Cpath%20d%3D%22M13.66%2C145.71c-7.55%2C0-13.66-6.12-13.66-13.66V13.66C0%2C6.12%2C6.12%2C0%2C13.66%2C0s13.66%2C6.12%2C13.66%2C13.66v118.39c0%2C7.55-6.12%2C13.66-13.66%2C13.66Z%22%2F%3E%20%3Cpath%20d%3D%22M59.2%2C109.29c-7.55%2C0-13.66-6.12-13.66-13.66v-45.54c0-7.55%2C6.12-13.66%2C13.66-13.66s13.66%2C6.12%2C13.66%2C13.66v45.54c0%2C7.55-6.12%2C13.66-13.66%2C13.66Z%22%2F%3E%20%3Cpath%20d%3D%22M104.73%2C145.71c-7.55%2C0-13.66-6.12-13.66-13.66V13.66c0-7.55%2C6.12-13.66%2C13.66-13.66s13.66%2C6.12%2C13.66%2C13.66v118.39c0%2C7.55-6.12%2C13.66-13.66%2C13.66Z%22%2F%3E%20%3Cpath%20d%3D%22M150.27%2C109.29c-7.55%2C0-13.66-6.12-13.66-13.66v-45.54c0-7.55%2C6.12-13.66%2C13.66-13.66s13.66%2C6.12%2C13.66%2C13.66v45.54c0%2C7.55-6.12%2C13.66-13.66%2C13.66Z%22%2F%3E%20%3Cpath%20d%3D%22M36.44%2C63.75c-5.03%2C0-9.11-4.08-9.11-9.11v36.43c0-5.03%2C4.07-9.11%2C9.1-9.11s9.11%2C4.08%2C9.11%2C9.11v-36.43c0%2C5.03-4.07%2C9.11-9.1%2C9.11Z%22%2F%3E%20%3Cpath%20d%3D%22M81.97%2C63.75c-5.03%2C0-9.11-4.08-9.11-9.11v36.43c0-5.03%2C4.07-9.11%2C9.1-9.11s9.11%2C4.08%2C9.11%2C9.11v-36.43c0%2C5.03-4.07%2C9.11-9.1%2C9.11Z%22%2F%3E%20%3Cpath%20d%3D%22M127.5%2C63.75c-5.03%2C0-9.11-4.08-9.11-9.11v36.43c0-5.03%2C4.07-9.11%2C9.1-9.11s9.11%2C4.08%2C9.11%2C9.11v-36.43c0%2C5.03-4.07%2C9.11-9.1%2C9.11Z%22%2F%3E%20%3C%2Fg%3E%3C%2Fsvg%3E");
+  background-repeat:no-repeat;
+  background-position:center center;
+  background-size:min(72%,620px) auto;
+  opacity:.07;
+  border-radius:26px;
+}
+@media(max-width:560px){ .wrap::before{background-size:88% auto;opacity:.06;border-radius:0} }
+
+
+/* ================= شاشة النجاح + شاشة الإرسال — حركة ناعمة ================= */
+
+/* العنوان كان يرث display:flex من .card > h2 فيلتصق بالحافة — تصحيح */
+.done > h2{display:block;justify-content:initial;text-align:center;font-size:23px;font-weight:800;letter-spacing:.2px}
+.done{padding:56px 24px 44px}
+.done p{font-size:15px;line-height:1.85}
+
+/* --- علامة الصح المتحركة --- */
+.done .ck{position:relative;width:84px;height:84px;font-size:0;margin:0 auto 22px;
+  background:rgba(255,255,255,.96);box-shadow:0 10px 28px rgba(10,40,80,.20)}
+.done .ck svg{width:50px;height:50px;overflow:visible;display:block}
+.ck-c{fill:none;stroke:#1E9E5A;stroke-width:2.4;opacity:.28;
+  stroke-dasharray:145;stroke-dashoffset:145}
+.ck-p{fill:none;stroke:#1E9E5A;stroke-width:4.6;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:34;stroke-dashoffset:34}
+.done.show .ck  { animation:ckPop  .55s cubic-bezier(.2,.9,.3,1.35) both }
+.done.show .ck-c{ animation:ckDraw .70s .10s ease-out forwards }
+.done.show .ck-p{ animation:ckDraw .42s .40s cubic-bezier(.65,0,.35,1) forwards }
+.done.show .ck::after{content:"";position:absolute;inset:-5px;border-radius:50%;
+  border:2px solid rgba(30,158,90,.55);animation:ckRing 1.15s .46s ease-out forwards}
+@keyframes ckPop { 0%{transform:scale(.35);opacity:0} 100%{transform:scale(1);opacity:1} }
+@keyframes ckDraw{ to{stroke-dashoffset:0} }
+@keyframes ckRing{ 0%{transform:scale(.82);opacity:.85} 100%{transform:scale(1.55);opacity:0} }
+
+/* دخول ناعم لبقية عناصر شاشة النجاح */
+.done.show > h2       { animation:dUp .5s .30s both }
+.done.show > p        { animation:dUp .5s .40s both }
+.done.show > .ref     { animation:dUp .5s .50s both }
+.done.show > .att-state{animation:dUp .5s .58s both }
+.done.show > .actions { animation:dUp .5s .66s both }
+@keyframes dUp{ from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:none} }
+
+/* --- شاشة الإرسال: اللوقو بأربع خطوط يتنفّس --- */
+.loadwrap{position:fixed;inset:0;z-index:9999;display:none;place-items:center;
+  background:rgba(20,55,100,.58);
+  -webkit-backdrop-filter:blur(7px) saturate(120%);backdrop-filter:blur(7px) saturate(120%)}
+.loadwrap.on{display:grid;animation:lwIn .28s ease both}
+@keyframes lwIn{from{opacity:0}to{opacity:1}}
+.loadbox{text-align:center;padding:8px 20px}
+.hh-load{width:88px;height:auto;display:block;margin:0 auto 20px;overflow:visible}
+.hh-load .b{fill:#fff;transform-box:fill-box;transform-origin:50% 50%;
+  animation:hhWave 1.5s cubic-bezier(.45,0,.55,1) infinite}
+.hh-load .b2{animation-delay:.16s}
+.hh-load .b3{animation-delay:.32s}
+.hh-load .b4{animation-delay:.48s}
+.hh-load .s{fill:#fff;opacity:.38;transform-box:fill-box;transform-origin:50% 50%;
+  animation:hhFadeS 1.5s cubic-bezier(.45,0,.55,1) infinite .24s}
+@keyframes hhWave  { 0%,100%{transform:scaleY(.60);opacity:.40} 50%{transform:scaleY(1);opacity:1} }
+@keyframes hhFadeS { 0%,100%{opacity:.22} 50%{opacity:.62} }
+.loadtxt{margin:0;color:#EAF3FF;font-size:14.5px;font-weight:600;letter-spacing:.2px;
+  animation:hhTxt 1.7s ease-in-out infinite}
+@keyframes hhTxt{ 0%,100%{opacity:.55} 50%{opacity:1} }
+
+@media(prefers-reduced-motion:reduce){
+  .done.show .ck,.done.show .ck-c,.done.show .ck-p,.done.show .ck::after,
+  .done.show > h2,.done.show > p,.done.show > .ref,.done.show > .att-state,.done.show > .actions,
+  .hh-load .b,.hh-load .s,.loadtxt{animation:none}
+  .ck-c,.ck-p{stroke-dashoffset:0}
+}
+@media(max-width:560px){ .done .ck{width:74px;height:74px} .done .ck svg{width:44px;height:44px}
+  .done > h2{font-size:20px} .hh-load{width:74px} }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- شريط اللغة -->
+  <div class="langbar">
+    <div class="lang" role="group" aria-label="Language / اللغة">
+      <button type="button" id="btnAr" aria-pressed="true"  onclick="setLang('ar')">AR</button>
+      <button type="button" id="btnEn" aria-pressed="false" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+
+  <!-- ترويسة الهوية -->
+  <header class="band">
+    <div class="band-in">
+      <div class="band-txt">
+        <span class="org" data-i18n="bandOrg">مستشفيات الحمادي</span>
+        <h1 data-i18n="bandTitle">استبيان الملاحظات</h1>
+        <span class="sub" data-i18n="bandSub">Observations Survey</span>
+      </div>
+      <div class="logo-card"><svg class="hh-logo" role="img" aria-label="Al Hammadi Hospitals" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1400.07 286.56"> <defs> <symbol id="HH_P_H_Logo_hospitals_" data-name="HH_P_H_Logo(hospitals) " viewBox="0 0 1414.21 289.45"> <g> <use width="163.93" height="145.71" transform="translate(1088.5815) scale(1.9864)" xlink:href="#HH_P_ICON"/> <g> <rect fill="currentColor" x="397.41" y="40.42" width="12.85" height="73.55"/> <path fill="currentColor" d="M218.81,113.91c5.9,0,11.11-2.14,15.19-6.07,4.82,4.68,12.19,7.4,20.41,7.4,7.46,0,14.16-3.45,18.71-8.9,1.99,2.67,6.99,7.68,16.49,7.68l90.18-.04V40.42h-12.85v60.8h-18.09c-6.15-6.06-9.17-20.41-13.22-26.73-12.36-19.28-36.12-11.83-39.17-10.02l3.18,11.08c3.27-1.54,14.88-3.77,22.37,2.64,5.11,4.07,8.14,17.95,11.92,23.03,0,0-42.72,0-42.72,0-9.5,0-11.99-7.79-11.99-11.83,0-14.26-11.13-25.86-24.81-25.86-20.31,0-23.77,18.36-25.24,26.21-.31,1.65-2.08,11.19-9.99,11.42l-37.86.06v-60.8h-12.85v73.55l50.35-.06ZM254.4,76.49c6.53,0,11.85,5.78,11.85,12.9s-5.32,13.1-11.85,13.1c-9.08,0-13.35-5.79-13.45-6.4,0-2.63,1.72-19.6,13.45-19.6Z"/> <path fill="currentColor" d="M155.92,101.18h-.03c-.56-19.97-14.41-35.44-32.01-35.44h-13.1v12.79h6.81c15.88,0,23.52,7.02,24.43,22.65h-38.17v12.79h52.07v-12.79Z"/> <path fill="currentColor" d="M29.3,176.35L0,241.67h14l5.41-12.69h33.69l5.41,12.69h14.09l-29.21-65.32h-14.09ZM24.17,217.59l12.13-28.46,12.13,28.46h-24.26Z"/> <rect fill="currentColor" x="78.58" y="176.35" width="12.41" height="65.32"/> <polygon fill="currentColor" points="170.1 202.57 138.93 202.57 138.93 176.35 126.06 176.35 126.06 241.67 138.93 241.67 138.93 214.42 170.1 214.42 170.1 241.67 182.98 241.67 182.98 176.35 170.1 176.35 170.1 202.57"/> <path fill="currentColor" d="M231.04,201.08c-3.73-4.2-9.42-6.53-15.96-6.53-13.25,0-22.4,9.89-22.4,24.08s9.15,24.08,22.4,24.08c6.53,0,12.13-2.33,15.96-6.63l.84,5.6h10.73v-46.1h-10.73l-.84,5.5ZM217.61,231.87c-7.37,0-12.6-5.51-12.6-13.25s5.23-13.25,12.6-13.25,12.69,5.51,12.69,13.25-5.23,13.25-12.69,13.25Z"/> <path fill="currentColor" d="M309.81,194.64c-7.09,0-12.5,2.61-16.14,7.65-2.8-4.76-8.02-7.65-14.37-7.65-5.41,0-10.08,2.33-13.16,6.34l-.84-5.41h-10.73v46.1h12.41v-25.38c0-6.53,4.01-10.82,9.99-10.82,5.5,0,8.58,3.64,8.58,10.17v26.04h12.32v-25.38c0-6.53,4.01-10.82,9.99-10.82,5.5,0,8.58,3.64,8.58,10.17v26.04h12.41v-27.43c0-12.22-7.28-19.6-19.04-19.6Z"/> <path fill="currentColor" d="M395.39,194.64c-7.09,0-12.5,2.61-16.14,7.65-2.8-4.76-8.02-7.65-14.37-7.65-5.41,0-10.08,2.33-13.16,6.34l-.84-5.41-10.73.87v45.23h12.41v-25.38c0-6.53,4.01-10.82,9.99-10.82,5.5,0,8.58,3.64,8.58,10.17v26.04h12.32v-25.38c0-6.53,4.01-10.82,9.99-10.82,5.5,0,8.58,3.64,8.58,10.17v26.04h12.41v-27.43c0-12.22-7.28-19.6-19.04-19.6Z"/> <path fill="currentColor" d="M461.28,201.08c-3.73-4.2-9.42-6.53-15.96-6.53-13.25,0-22.4,9.89-22.4,24.08s9.15,24.08,22.4,24.08c6.53,0,12.13-2.33,15.96-6.63l.84,5.6h10.73v-46.1h-10.73l-.84,5.5ZM447.84,231.87c-7.37,0-12.6-5.51-12.6-13.25s5.23-13.25,12.6-13.25,12.69,5.51,12.69,13.25-5.23,13.25-12.69,13.25Z"/> <path fill="currentColor" d="M519.51,200.24c-3.73-3.64-9.05-5.69-15.12-5.69-13.25,0-22.39,9.89-22.39,24.08s9.15,24.08,22.39,24.08c6.63,0,12.22-2.33,15.96-6.63l.84,5.6h10.73v-65.32h-12.41v23.89ZM506.91,231.87c-7.37,0-12.6-5.51-12.6-13.25s5.22-13.25,12.6-13.25,12.69,5.51,12.69,13.25-5.23,13.25-12.69,13.25Z"/> <rect fill="currentColor" x="543.87" y="195.57" width="12.41" height="46.1"/> <polygon fill="currentColor" points="636.44 202.57 605.28 202.57 605.28 176.35 592.4 176.35 592.4 241.67 605.28 241.67 605.28 214.42 636.44 214.42 636.44 241.67 649.32 241.67 649.32 176.35 636.44 176.35 636.44 202.57"/> <path fill="currentColor" d="M683.95,194.54c-15.21,0-24.92,9.98-24.92,24.08s9.7,24.08,24.92,24.08,24.91-9.98,24.91-24.08-9.7-24.08-24.91-24.08ZM683.95,231.87c-7.65,0-12.6-5.88-12.6-13.25s4.95-13.25,12.6-13.25,12.6,5.88,12.6,13.25-4.94,13.25-12.6,13.25Z"/> <path fill="currentColor" d="M735.93,213.3c-5.69-.56-8.03-1.87-8.03-4.38,0-2.8,2.99-4.29,8.77-4.29,4.76,0,9.05,1.12,12.88,3.54l5.04-8.58c-4.85-3.26-11.29-5.22-18.48-5.22-12.32,0-20.34,5.88-20.34,14.56s7.09,13.53,18.94,14.46c6.35.56,8.87,1.87,8.87,4.66s-2.89,4.29-7.84,4.29c-5.88,0-12.13-1.77-16.42-4.76l-5.13,8.77c5.88,4.2,12.97,6.53,21,6.53,12.69,0,20.62-5.88,20.62-14.84s-6.53-13.44-19.88-14.74Z"/> <path fill="currentColor" d="M987.3,213.3c-5.69-.56-8.03-1.87-8.03-4.38,0-2.8,2.99-4.29,8.77-4.29,4.76,0,9.05,1.12,12.88,3.54l5.04-8.58c-4.85-3.26-11.29-5.22-18.48-5.22-12.32,0-20.34,5.88-20.34,14.56s7.09,13.53,18.94,14.46c6.35.56,8.87,1.87,8.87,4.66s-2.89,4.29-7.84,4.29c-5.88,0-12.13-1.77-16.42-4.76l-5.13,8.77c5.88,4.2,12.97,6.53,21,6.53,12.69,0,20.62-5.88,20.62-14.84s-6.53-13.44-19.88-14.74Z"/> <path fill="currentColor" d="M792.02,194.54c-6.53,0-12.22,2.33-15.96,6.53l-.84-5.5h-10.73v66.72h12.41v-25.38c3.73,3.73,9.05,5.79,15.12,5.79,13.25,0,22.4-9.89,22.4-24.08s-9.15-24.08-22.4-24.08ZM789.5,231.87c-7.46,0-12.69-5.51-12.69-13.25s5.23-13.25,12.69-13.25,12.6,5.51,12.6,13.25-5.22,13.25-12.6,13.25Z"/> <rect fill="currentColor" x="823.56" y="195.57" width="12.41" height="46.1"/> <path fill="currentColor" d="M870.88,231.68c-3.73,0-5.88-2.15-5.88-6.34v-19.6h12.41v-10.17h-12.41v-13.2h-12.32v13.2h-8.3v10.17h8.3v19.6c0,12.04,6.25,17.08,15.68,17.08,4.1,0,7.46-.65,11.29-2.43l-3.27-9.61c-1.59.75-3.73,1.31-5.5,1.31Z"/> <path fill="currentColor" d="M922.21,201.08c-3.73-4.2-9.42-6.53-15.96-6.53-13.25,0-22.4,9.89-22.4,24.08s9.14,24.08,22.4,24.08c6.53,0,12.13-2.33,15.96-6.63l.84,5.6h10.73v-46.1h-10.73l-.84,5.5ZM908.77,231.87c-7.37,0-12.6-5.51-12.6-13.25s5.23-13.25,12.6-13.25,12.69,5.51,12.69,13.25-5.22,13.25-12.69,13.25Z"/> <rect fill="currentColor" x="945.73" y="176.35" width="12.41" height="65.32"/> <path fill="currentColor" d="M78.53,92.64l-20.53-7.12c.61-3.95,4.04-7,8.17-7h20.94v-12.77h-20.94c-11.6,0-21.04,9.44-21.04,21.04,0,4.66,2.96,8.82,7.36,10.34l21.85,7.5c1.68.59,2.8,2.17,2.8,3.94,0,2.3-1.87,4.16-4.16,4.16H28.51c-7.12,0-12.91-5.79-12.91-12.91v-16.52H2.84v16.52c0,14.16,11.52,25.67,25.67,25.67h44.47c9.34,0,16.94-7.59,16.94-16.93,0-7.2-4.57-13.55-11.38-15.92Z"/> <path fill="currentColor" d="M550.08,175.21c-3.99,0-7.23,3.23-7.23,7.23s3.23,7.23,7.23,7.23,7.23-3.23,7.23-7.23-3.23-7.23-7.23-7.23Z"/> <path fill="currentColor" d="M829.77,175.21c-3.99,0-7.23,3.23-7.23,7.23s3.23,7.23,7.23,7.23,7.23-3.23,7.23-7.23-3.23-7.23-7.23-7.23Z"/> <circle fill="currentColor" cx="747.63" cy="33.54" r="6.38"/> <path fill="currentColor" d="M62.71,143.16c.98-5.19-3.48-9.66-8.68-8.67-2.88.55-5.24,2.91-5.79,5.79-.98,5.19,3.48,9.66,8.67,8.67,2.88-.55,5.24-2.91,5.79-5.79Z"/> <path fill="currentColor" d="M44.5,143.16c.98-5.19-3.48-9.66-8.68-8.67-2.88.55-5.24,2.91-5.79,5.79-.98,5.19,3.48,9.66,8.68,8.67,2.88-.55,5.24-2.91,5.79-5.79Z"/> <g> <path fill="currentColor" d="M982.36,63.59c-20.31,0-23.77,18.36-25.24,26.21-.31,1.65-2.08,11.19-9.99,11.42h-15.17v-36.18h-12.75v36.18h-6.08c-2.79,0-5.03-.48-6.73-1.44-1.69-.96-3.37-2.64-5.03-5.03.06-.66.11-1.35.15-2.04.03-.7.05-1.38.05-2.04v-20.13h-12.76v19.13c0,3.85-.8,6.74-2.39,8.67-1.59,1.93-4.05,2.89-7.37,2.89h-9.17v-30.69h-12.76v30.69h-28.69v-36.18h-12.85v36.18h-30.53v-36.18h-12.75v36.18h-6.08c-2.79,0-5.03-.48-6.73-1.44-1.69-.96-3.37-2.64-5.03-5.03.06-.66.11-1.35.15-2.04.03-.7.05-1.38.05-2.04v-20.13h-12.75v19.13c0,3.85-.8,6.74-2.39,8.67-1.59,1.93-4.05,2.89-7.37,2.89h-9.17v-30.69h-12.76v30.69h-29.56c3-3.95,4.57-10.47,4.57-15.78,0-23.56-21.81-25.53-26.09-25.53s-26.09,1.97-26.09,25.53c0,5.3,1.57,11.83,4.57,15.78h-32.09s0-36.17,0-36.17h-12.85v36.13l-33.39.05v-60.8h-12.85v73.55s97.23,0,97.37,0c6.32,0,10.84-1.28,15.34-2.14,4.49.87,9.02,2.14,15.34,2.14.26,0,60.16,0,60.16,0,3.65,0,6.79-.63,9.42-1.89,2.62-1.26,4.8-3.05,6.53-5.38,2.52,2.53,5.07,4.37,7.62,5.53,2.56,1.16,5.3,1.74,8.22,1.74h115.13c3.65,0,6.79-.63,9.42-1.89,2.62-1.26,4.8-3.05,6.53-5.38,2.52,2.53,5.06,4.37,7.62,5.53,2.56,1.16,5.3,1.74,8.22,1.74h33.44c5.9,0,11.11-2.14,15.19-6.07,4.82,4.68,12.19,7.4,20.41,7.4,13.68,0,24.81-11.6,24.81-25.86s-11.13-25.86-24.81-25.86ZM659.13,99.08c-10.82-2.13-13.31-9.53-13.31-13.64,0-10.7,10.4-12.77,13.31-12.77s13.31,2.07,13.31,12.77c0,4.1-2.49,11.51-13.31,13.64ZM982.36,102.55c-9.08,0-13.35-5.78-13.44-6.4,0-2.63,1.72-19.6,13.44-19.6,6.53,0,11.85,5.78,11.85,12.9s-5.31,13.1-11.85,13.1Z"/> <g> <path fill="currentColor" d="M606.11,124.42c-4.07,0-7.37,3.3-7.37,7.37s3.3,7.37,7.37,7.37,7.37-3.3,7.37-7.37-3.3-7.37-7.37-7.37Z"/> <path fill="currentColor" d="M587.9,124.42c-4.07,0-7.37,3.3-7.37,7.37s3.3,7.37,7.37,7.37,7.37-3.3,7.37-7.37-3.3-7.37-7.37-7.37Z"/> </g> <circle fill="currentColor" cx="756.73" cy="49.15" r="7.37"/> <circle fill="currentColor" cx="738.53" cy="49.15" r="7.37"/> <circle fill="currentColor" cx="831.11" cy="43.94" r="7.37"/> <circle fill="currentColor" cx="812.9" cy="43.94" r="7.37"/> <circle fill="currentColor" cx="497.18" cy="56.14" r="7.37"/> <circle fill="currentColor" cx="478.97" cy="56.14" r="7.37"/> <circle fill="currentColor" cx="659.13" cy="43.94" r="7.37"/> <path fill="currentColor" d="M517.41,101.22h-46.13c-7.12,0-12.91-5.8-12.91-12.92v-17.77h-12.76v17.77c0,14.16,11.52,25.67,25.67,25.67h58.98s0-48.93,0-48.93h-12.85v36.18Z"/> </g> <polyline fill="currentColor" points="181.31 101.22 181.31 40.42 168.45 40.42 168.45 113.98"/> </g> </g> </symbol> <symbol id="HH_P_ICON" viewBox="0 0 163.93 145.71"> <g> <path fill="currentColor" d="M13.66,145.71c-7.55,0-13.66-6.12-13.66-13.66V13.66C0,6.12,6.12,0,13.66,0s13.66,6.12,13.66,13.66v118.39c0,7.55-6.12,13.66-13.66,13.66Z"/> <path fill="currentColor" d="M59.2,109.29c-7.55,0-13.66-6.12-13.66-13.66v-45.54c0-7.55,6.12-13.66,13.66-13.66s13.66,6.12,13.66,13.66v45.54c0,7.55-6.12,13.66-13.66,13.66Z"/> <path fill="currentColor" d="M104.73,145.71c-7.55,0-13.66-6.12-13.66-13.66V13.66c0-7.55,6.12-13.66,13.66-13.66s13.66,6.12,13.66,13.66v118.39c0,7.55-6.12,13.66-13.66,13.66Z"/> <path fill="currentColor" d="M150.27,109.29c-7.55,0-13.66-6.12-13.66-13.66v-45.54c0-7.55,6.12-13.66,13.66-13.66s13.66,6.12,13.66,13.66v45.54c0,7.55-6.12,13.66-13.66,13.66Z"/> <path fill="#7499c8" d="M36.44,63.75c-5.03,0-9.11-4.08-9.11-9.11v36.43c0-5.03,4.07-9.11,9.1-9.11s9.11,4.08,9.11,9.11v-36.43c0,5.03-4.07,9.11-9.1,9.11Z"/> <path fill="#7499c8" d="M81.97,63.75c-5.03,0-9.11-4.08-9.11-9.11v36.43c0-5.03,4.07-9.11,9.1-9.11s9.11,4.08,9.11,9.11v-36.43c0,5.03-4.07,9.11-9.1,9.11Z"/> <path fill="#7499c8" d="M127.5,63.75c-5.03,0-9.11-4.08-9.11-9.11v36.43c0-5.03,4.07-9.11,9.1-9.11s9.11,4.08,9.11,9.11v-36.43c0,5.03-4.07,9.11-9.1,9.11Z"/> </g> </symbol> </defs> <g id="Layer_1-2" data-name="Layer 1"> <use width="1414.21" height="289.45" transform="scale(.99)" xlink:href="#HH_P_H_Logo_hospitals_"/> </g> </svg></div>
+    </div>
+  </header>
+  <div class="band-rule"></div>
+
+  <!-- التمهيد -->
+  <section class="intro">
+    <p data-i18n="intro">يهدف هذا الاستبيان إلى جمع الملاحظات التشغيلية والتنظيمية بما يسهم في دعم التحسين المستمر ورفع كفاءة الإجراءات. نثمّن تعاونكم في تعبئة البيانات بدقة لضمان متابعتها ومعالجتها بالشكل الأمثل.</p>
+  </section>
+
+  <div class="inner">
+  <form id="form" novalidate>
+
+    <!-- ===== 1. الحقول الأصلية ===== -->
+    <section class="card">
+      <h2><span class="step-no">1</span><span data-i18n="s1">البيانات الأساسية</span></h2>
+      <div class="grid two">
+        <div class="field">
+          <label class="lbl" for="docName"><span data-i18n="fName">اسم الطبيب</span><span class="opt" data-i18n="optional">(اختياري)</span></label>
+          <input type="text" id="docName" autocomplete="name" data-i18n-ph="phName" placeholder="يرجى كتابة الاسم هنا">
+        </div>
+        <div class="field" data-required>
+          <label class="lbl" for="branch"><span data-i18n="fBranch">الفرع</span><span class="req">*</span></label>
+          <select id="branch" required>
+            <option value="" data-i18n="selBranch">-- اختر الفرع --</option>
+            <option value="Al Nuzha"   data-i18n="brNuzha">النزهة</option>
+            <option value="Al Suwaidi" data-i18n="brSuwaidi">السويدي</option>
+            <option value="Both"       data-i18n="brBoth">كلا الفرعين</option>
+          </select>
+          <div class="err-txt" data-i18n="errSelect">هذا الحقل مطلوب.</div>
+        </div>
+        <div class="field" data-required style="grid-column:1/-1">
+          <label class="lbl" for="specialty"><span data-i18n="fSpec">التخصص</span><span class="req">*</span></label>
+          <select id="specialty" required></select>
+          <div class="err-txt" data-i18n="errSelect">هذا الحقل مطلوب.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 2. أنواع الملاحظات + تفاصيل كل نوع ===== -->
+    <section class="card">
+      <h2><span class="step-no">2</span><span data-i18n="s2">أنواع الملاحظات</span></h2>
+      <div class="types" id="typeList"></div>
+      <div class="err-txt" id="typeErr" data-i18n="errType">يرجى اختيار نوع واحد على الأقل.</div>
+      <div id="detailHost"></div>
+    </section>
+
+    <div class="summary" id="summary" role="alert" aria-live="assertive">
+      <h4 data-i18n="fixTitle">يرجى استكمال الحقول التالية:</h4>
+      <ul id="summaryList"></ul>
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="btn primary" id="submitBtn"><span data-i18n="submit">إرسال النموذج</span></button>
+      <button type="button" class="btn ghost" onclick="resetForm()" data-i18n="reset">إفراغ النموذج</button>
+    </div>
+  </form>
+
+  <div class="card done" id="done" role="status" aria-live="polite">
+    <div class="ck" aria-hidden="true">
+      <svg viewBox="0 0 52 52"><circle class="ck-c" cx="26" cy="26" r="23"/><path class="ck-p" d="M15 27.2 L22.6 34.8 L38 19.4"/></svg>
+    </div>
+    <h2 data-i18n="thanks">تم إرسال النموذج بنجاح</h2>
+    <p data-i18n="thanks1">شكراً لتعاونكم، ملاحظاتكم محل اهتمامنا.</p>
+    <div class="actions" style="justify-content:center">
+      <button type="button" class="btn ghost" onclick="newEntry()" data-i18n="another">إرسال ملاحظة أخرى</button>
+    </div>
+  </div>
+  </div>
+
+
+  <div class="loadwrap" id="loadwrap" aria-hidden="true">
+    <div class="loadbox">
+      <svg class="hh-load" viewBox="0 0 163.93 145.71" aria-hidden="true">
+        <path class="b b1" d="M13.66,145.71c-7.55,0-13.66-6.12-13.66-13.66V13.66C0,6.12,6.12,0,13.66,0s13.66,6.12,13.66,13.66v118.39c0,7.55-6.12,13.66-13.66,13.66Z"/>
+        <path class="s" d="M36.44,63.75c-5.03,0-9.11-4.08-9.11-9.11v36.43c0-5.03,4.07-9.11,9.1-9.11s9.11,4.08,9.11,9.11v-36.43c0,5.03-4.07,9.11-9.1,9.11Z"/>
+        <path class="b b2" d="M59.2,109.29c-7.55,0-13.66-6.12-13.66-13.66v-45.54c0-7.55,6.12-13.66,13.66-13.66s13.66,6.12,13.66,13.66v45.54c0,7.55-6.12,13.66-13.66,13.66Z"/>
+        <path class="s" d="M81.97,63.75c-5.03,0-9.11-4.08-9.11-9.11v36.43c0-5.03,4.07-9.11,9.1-9.11s9.11,4.08,9.11,9.11v-36.43c0,5.03-4.07,9.11-9.1,9.11Z"/>
+        <path class="b b3" d="M104.73,145.71c-7.55,0-13.66-6.12-13.66-13.66V13.66c0-7.55,6.12-13.66,13.66-13.66s13.66,6.12,13.66,13.66v118.39c0,7.55-6.12,13.66-13.66,13.66Z"/>
+        <path class="s" d="M127.5,63.75c-5.03,0-9.11-4.08-9.11-9.11v36.43c0-5.03,4.07-9.11,9.1-9.11s9.11,4.08,9.11,9.11v-36.43c0,5.03-4.07,9.11-9.1,9.11Z"/>
+        <path class="b b4" d="M150.27,109.29c-7.55,0-13.66-6.12-13.66-13.66v-45.54c0-7.55,6.12-13.66,13.66-13.66s13.66,6.12,13.66,13.66v45.54c0,7.55-6.12,13.66-13.66,13.66Z"/>
+      </svg>
+      <p class="loadtxt" id="loadtxt">جارٍ الإرسال…</p>
+    </div>
+  </div>
+  <footer class="hh-foot">
+    <div class="foot-bar">
+      <p data-i18n="ftCopy">© مستشفيات الحمادي — Al Hammadi Hospitals</p>
+    </div>
+  </footer>
+</div>
+
+<script>
+/* ============================================================
+   CONFIG — ضعي هنا رابط Google Apps Script Web App الحالي
+   ============================================================ */
+const CONFIG = { ENDPOINT: "https://script.google.com/macros/s/AKfycbynDwh7JXj9IDt1KkyKP5dqj7z-8dd8JCnrKM1oFfjMkRZXguIFC_ux9ssqdjPaT-xc/exec", MAX_FILES: 3, MAX_FILE_MB: 5 };
+
+/* التخصصات — مأخوذة من ملف «التخصصات - التخصصات الدقيقة (عربي - انجليزي) محدث.xlsx» */
+const SPECIALTIES = [
+  { en:"Internal Medicine", ar:"الطب الباطني" },
+  { en:"Cardiology", ar:"طب القلب" },
+  { en:"Neurology", ar:"المخ والأعصاب" },
+  { en:"Pediatrics", ar:"طب الأطفال" },
+  { en:"Obstetrics and Gynecology", ar:"طب النساء والولادة" },
+  { en:"Family Medicine", ar:"طب الأسرة" },
+  { en:"Psychiatry", ar:"الطب النفسي" },
+  { en:"General Surgery", ar:"الجراحة العامة" },
+  { en:"Orthopedic Surgery", ar:"جراحة العظام" },
+  { en:"ENT Surgery", ar:"جراحة الأنف والأذن والحنجرة" },
+  { en:"Urology", ar:"جراحة المسالك البولية" },
+  { en:"Ophthalmology Surgery", ar:"طب وجراحة العيون" },
+  { en:"Cardiac Surgery", ar:"جراحة القلب" },
+  { en:"Thoracic Surgery", ar:"جراحة القفص الصدري" },
+  { en:"Vascular Surgery", ar:"جراحة الأوعية الدموية" },
+  { en:"Podiatric Surgery", ar:"جراحة القدم" },
+  { en:"Interventional and Diagnostic Radiology", ar:"الأشعة التداخلية والتشخيصية" },
+  { en:"Dentistry", ar:"طب الأسنان" }
+];
+
+const T = {
+  ar:{
+    bandOrg:"مستشفيات الحمادي", bandTitle:"استبيان الملاحظات", bandSub:"Observations Survey",
+    ftCopy:"© مستشفيات الحمادي — Al Hammadi Hospitals",
+    intro:"يهدف هذا الاستبيان إلى جمع الملاحظات التشغيلية والتنظيمية بما يسهم في دعم التحسين المستمر ورفع كفاءة الإجراءات. نثمّن تعاونكم في تعبئة البيانات بدقة لضمان متابعتها ومعالجتها بالشكل الأمثل.",
+    s1:"البيانات الأساسية", s2:"أنواع الملاحظات",
+    fName:"اسم الطبيب", phName:"يرجى كتابة الاسم هنا", optional:"(اختياري)",
+    fBranch:"الفرع", selBranch:"-- اختر الفرع --",
+    brNuzha:"النزهة", brSuwaidi:"السويدي", brBoth:"كلا الفرعين",
+    fSpec:"التخصص", selSpec:"-- اختر التخصص --",
+    submit:"إرسال النموذج", reset:"إفراغ النموذج", another:"إرسال ملاحظة أخرى",
+    fixTitle:"يرجى استكمال الحقول التالية:",
+    errSelect:"هذا الحقل مطلوب.", errType:"يرجى اختيار نوع واحد على الأقل.",
+    thanks:"تم إرسال النموذج بنجاح", sending:"جارٍ الإرسال…",
+    thanks1:"شكراً لتعاونكم، ملاحظاتكم محل اهتمامنا.",
+    refLbl:"رقم البلاغ",
+    /* مقترحات مها */
+    dDesc:"الوصف التفصيلي للملاحظة", dDescPh:"اذكر تفاصيل الملاحظة…",
+    dPriority:"درجة الأولوية", dImpact:"تصنيف الأثر", dFreq:"تكرار الحدوث",
+    dSolution:"الحل المقترح", dSolutionPh:"إن وجد…",
+    dDevice:"اسم الجهاز", dDevicePh:"اسم الجهاز…",
+    dRoom:"رقم الغرفة / القسم", dRoomPh:"رقم الغرفة أو القسم…",
+    dItem:"اسم الصنف", dItemPh:"اسم الصنف…",
+    dAlt:"مدى توفر بديل",
+    dAttach:"إرفاق مستند أو صورة", dAttachT:"اضغط لإرفاق ملف", dAttachS:"صور أو PDF أو Word — حتى 3 ملفات، 5 ميجابايت للملف",
+    yes:"يوجد بديل", no:"لا يوجد بديل", unknown:"غير معروف",
+    pUrgent:"عاجل", pMedium:"متوسط", pLow:"منخفض",
+    iSafety:"يمس سلامة المريض", iDelay:"تأخير في الخدمة", iExp:"يؤثر على تجربة المريض", iMinor:"ملاحظة تشغيلية بسيطة",
+    fOnce:"حدث لمرة واحدة", fRepeat:"متكرر / مستمر",
+    types:["ملاحظة إدارية","ملاحظة طبية","عدم توفر فحوصات أو تحاليل","عدم توفر أكواد للعمليات أو الإجراءات أو الفحوصات أو خدمات أخرى","عدم توفر أدوات طبية","عدم توفر أجهزة طبية","عدم توفر أدوية","أخرى"]
+  },
+  en:{
+    bandOrg:"Al Hammadi Hospitals", bandTitle:"Observations Survey", bandSub:"استبيان الملاحظات",
+    ftCopy:"© Al Hammadi Hospitals — مستشفيات الحمادي",
+    intro:"This survey collects operational and organisational observations to support continuous improvement and raise process efficiency. Accurate entries help us track and resolve each issue properly.",
+    s1:"Basic information", s2:"Observation types",
+    fName:"Doctor name", phName:"Type your name here", optional:"(optional)",
+    fBranch:"Branch", selBranch:"-- Select branch --",
+    brNuzha:"Al Nuzha", brSuwaidi:"Al Suwaidi", brBoth:"Both",
+    fSpec:"Specialty", selSpec:"-- Select specialty --",
+    submit:"Submit form", reset:"Clear form", another:"Submit another observation",
+    fixTitle:"Please complete the following:",
+    errSelect:"This field is required.", errType:"Select at least one type.",
+    thanks:"Your form was submitted successfully", sending:"Submitting…",
+    thanks1:"Thank you — your feedback matters to us.",
+    refLbl:"Report ID",
+    dDesc:"Detailed issue description", dDescPh:"Describe the issue…",
+    dPriority:"Priority", dImpact:"Impact", dFreq:"Issue frequency",
+    dSolution:"Suggested solution", dSolutionPh:"If applicable…",
+    dDevice:"Device name", dDevicePh:"Device name…",
+    dRoom:"Room number / department", dRoomPh:"Room or department…",
+    dItem:"Item name", dItemPh:"Item name…",
+    dAlt:"Availability of alternative",
+    dAttach:"Attach file or image", dAttachT:"Click to attach a file", dAttachS:"Images, PDF or Word — up to 3 files, 5 MB each",
+    yes:"Alternative available", no:"No alternative", unknown:"Not sure",
+    pUrgent:"Urgent", pMedium:"Medium", pLow:"Low",
+    iSafety:"Patient safety impact", iDelay:"Service delay", iExp:"Patient experience impact", iMinor:"Minor operational issue",
+    fOnce:"One-time occurrence", fRepeat:"Repeated / ongoing",
+    types:["Admin Observation","Medical Observation","Labs Observation","Codes Observation","Instruments Observation","Devices Observation","Drugs Observation","Others"]
+  }
+};
+
+const TYPE_KEYS   = ["admin","medical","labs","codes","instruments","devices","drugs","other"];
+const NEEDS_DEVICE = ["instruments","devices"];              // Equipment-related  → device name + room
+const NEEDS_ITEM   = ["labs","codes","drugs"];               // Supply shortages   → item name + alternative
+let LANG = "ar";
+const files = {};
+
+const t = k => T[LANG][k];
+
+function buildTypes(){
+  const host = document.getElementById("typeList"); host.innerHTML = "";
+  TYPE_KEYS.forEach((key,i)=>{
+    const el = document.createElement("label");
+    el.className = "type-opt"; el.setAttribute("for","type_"+key);
+    el.innerHTML = `<input type="checkbox" id="type_${key}" value="${key}" onchange="toggleType('${key}',this.checked)">
+                    <span data-type-label="${key}">${t("types")[i]}</span>`;
+    host.appendChild(el);
+  });
+}
+function buildSpecs(){
+  const sel = document.getElementById("specialty"); const cur = sel.value;
+  sel.innerHTML = `<option value="">${t("selSpec")}</option>` +
+    SPECIALTIES.map(s=>`<option value="${s.en}">${LANG==="ar"?s.ar:s.en}</option>`).join("");
+  sel.value = cur;
+}
+function chipSet(name,opts,cls){
+  return `<div class="chips" role="radiogroup" aria-label="${name}">`+opts.map(o=>
+    `<label class="chip ${o.cls||cls||'plain'}"><input type="radio" name="${name}" value="${o.val}">
+     <span><i class="dot"></i>${o.lbl}</span></label>`).join("")+`</div>`;
+}
+
+function detailBlock(key){
+  const i = TYPE_KEYS.indexOf(key);
+  const w = document.createElement("div");
+  w.className="detail"; w.id="detail_"+key; w.dataset.key=key;
+
+  const equipment = NEEDS_DEVICE.includes(key) ? `
+    <div class="field">
+      <label class="lbl" for="dev_${key}" data-i18n-dyn="dDevice">${t("dDevice")}</label>
+      <input type="text" id="dev_${key}" data-ph="dDevicePh" placeholder="${t("dDevicePh")}">
+    </div>
+    <div class="field">
+      <label class="lbl" for="room_${key}" data-i18n-dyn="dRoom">${t("dRoom")}</label>
+      <input type="text" id="room_${key}" data-ph="dRoomPh" placeholder="${t("dRoomPh")}">
+    </div>` : "";
+
+  const supply = NEEDS_ITEM.includes(key) ? `
+    <div class="field">
+      <label class="lbl" for="item_${key}" data-i18n-dyn="dItem">${t("dItem")}</label>
+      <input type="text" id="item_${key}" data-ph="dItemPh" placeholder="${t("dItemPh")}">
+    </div>
+    <div class="field">
+      <label class="lbl" data-i18n-dyn="dAlt">${t("dAlt")}</label>
+      ${chipSet("alt_"+key,[{val:"Yes",lbl:t("yes")},{val:"No",lbl:t("no")},{val:"Unknown",lbl:t("unknown")}])}
+    </div>` : "";
+
+  w.innerHTML = `
+    <header><h3 data-type-label="${key}">${t("types")[i]}</h3><span class="tag">${String(i+1).padStart(2,"0")}</span></header>
+    <div class="grid">
+      <div class="field" data-required>
+        <label class="lbl" for="desc_${key}" data-i18n-dyn="dDesc">${t("dDesc")}<span class="req">*</span></label>
+        <textarea id="desc_${key}" maxlength="1200" data-ph="dDescPh" placeholder="${t("dDescPh")}" oninput="count('${key}')"></textarea>
+        <div class="counter"><span id="cnt_${key}">0</span>/1200</div>
+        <div class="err-txt" data-i18n="errSelect">${t("errSelect")}</div>
+      </div>
+
+      <div class="field" data-required data-radio="prio_${key}">
+        <label class="lbl" data-i18n-dyn="dPriority">${t("dPriority")}<span class="req">*</span></label>
+        ${chipSet("prio_"+key,[{val:"Urgent",lbl:t("pUrgent"),cls:"p-urgent"},
+                               {val:"Medium",lbl:t("pMedium"),cls:"p-medium"},
+                               {val:"Low",   lbl:t("pLow"),   cls:"p-low"}])}
+        <div class="err-txt" data-i18n="errSelect">${t("errSelect")}</div>
+      </div>
+
+      <div class="field" data-required data-radio="impact_${key}">
+        <label class="lbl" data-i18n-dyn="dImpact">${t("dImpact")}<span class="req">*</span></label>
+        ${chipSet("impact_"+key,[{val:"Patient Safety Impact",lbl:t("iSafety")},
+                                 {val:"Service Delay",lbl:t("iDelay")},
+                                 {val:"Patient Experience Impact",lbl:t("iExp")},
+                                 {val:"Minor Operational Issue",lbl:t("iMinor")}])}
+        <div class="err-txt" data-i18n="errSelect">${t("errSelect")}</div>
+      </div>
+
+      <div class="field" data-required data-radio="freq_${key}">
+        <label class="lbl" data-i18n-dyn="dFreq">${t("dFreq")}<span class="req">*</span></label>
+        ${chipSet("freq_"+key,[{val:"One-time occurrence",lbl:t("fOnce")},
+                               {val:"Repeated / ongoing",lbl:t("fRepeat")}])}
+        <div class="err-txt" data-i18n="errSelect">${t("errSelect")}</div>
+      </div>
+
+      ${equipment}${supply}
+
+      <div class="field">
+        <label class="lbl" for="sol_${key}" data-i18n-dyn="dSolution">${t("dSolution")}<span class="opt">${t("optional")}</span></label>
+        <textarea id="sol_${key}" style="min-height:80px" data-ph="dSolutionPh" placeholder="${t("dSolutionPh")}"></textarea>
+      </div>
+
+      <div class="field">
+        <label class="lbl" data-i18n-dyn="dAttach">${t("dAttach")}<span class="opt">${t("optional")}</span></label>
+        <label class="drop" for="file_${key}">
+          <input type="file" id="file_${key}" accept="image/*,.pdf,.doc,.docx" multiple onchange="addFiles('${key}',this)">
+          <div class="t" data-i18n-dyn="dAttachT">${t("dAttachT")}</div>
+          <div class="s" data-i18n-dyn="dAttachS">${t("dAttachS")}</div>
+        </label>
+        <div class="files" id="files_${key}"></div>
+      </div>
+    </div>`;
+  return w;
+}
+
+function toggleType(key,on){
+  document.getElementById("type_"+key).closest(".type-opt").classList.toggle("on",on);
+  const host=document.getElementById("detailHost"), ex=document.getElementById("detail_"+key);
+  if(on && !ex){ host.appendChild(detailBlock(key)); document.getElementById("typeErr").style.display="none"; }
+  else if(!on && ex){ ex.remove(); delete files[key]; }
+}
+function count(key){ document.getElementById("cnt_"+key).textContent = document.getElementById("desc_"+key).value.length; }
+
+const IMG_MAX_PX  = 1280;     // أطول ضلع بعد الضغط — أصغر = رفع أسرع
+const IMG_QUALITY = 0.72;     // جودة الضغط
+const IMG_SKIP_KB = 180;      // أقل من هذا الحجم تُرسَل كما هي
+
+/* WebP أصغر من JPEG بنحو الثلث عند نفس الجودة — نستخدمه إن كان المتصفح يدعمه */
+let _webp = null;
+function webpOk(){
+  if(_webp===null){
+    const c=document.createElement("canvas"); c.width=c.height=1;
+    _webp = c.toDataURL("image/webp").indexOf("data:image/webp")===0;
+  }
+  return _webp;
+}
+
+/** يصغّر الصورة قبل تحويلها base64 — يقلّل الحجم ٥–١٠ أضعاف ويرفع نسبة نجاح الحفظ */
+function compressImage(file){
+  return new Promise(resolve=>{
+    const fr=new FileReader();
+    fr.onload=e=>{
+      const img=new Image();
+      img.onload=()=>{
+        const s=Math.min(1, IMG_MAX_PX/Math.max(img.width,img.height));
+        if(s>=1 && file.size < IMG_SKIP_KB*1024){ resolve(e.target.result); return; }
+        const c=document.createElement("canvas");
+        c.width=Math.round(img.width*s); c.height=Math.round(img.height*s);
+        const ctx=c.getContext("2d",{alpha:false});
+        ctx.imageSmoothingQuality="high";
+        ctx.drawImage(img,0,0,c.width,c.height);
+        try{
+          const out = webpOk() ? c.toDataURL("image/webp",IMG_QUALITY)
+                               : c.toDataURL("image/jpeg",IMG_QUALITY);
+          resolve(out.length < e.target.result.length ? out : e.target.result);
+        }
+        catch(err){ resolve(e.target.result); }
+      };
+      img.onerror=()=>resolve(e.target.result);
+      img.src=e.target.result;
+    };
+    fr.onerror=()=>resolve(null);
+    fr.readAsDataURL(file);
+  });
+}
+function readAsDataUrl(file){
+  return new Promise(resolve=>{
+    const fr=new FileReader();
+    fr.onload=e=>resolve(e.target.result);
+    fr.onerror=()=>resolve(null);
+    fr.readAsDataURL(file);
+  });
+}
+
+async function addFiles(key,input){
+  files[key]=files[key]||[];
+  const OK=["image/","application/pdf","application/msword",
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.document"];
+  for(const f of [...input.files]){
+    if(files[key].length>=CONFIG.MAX_FILES) break;
+    const type=f.type||"";
+    const byExt=/\.(pdf|docx?|png|jpe?g|webp|gif)$/i.test(f.name);
+    if(!OK.some(t=>type.indexOf(t)===0) && !byExt){
+      alert(LANG==="ar"?"نوع الملف غير مدعوم. المسموح: صور، PDF، Word."
+                       :"Unsupported file type. Allowed: images, PDF, Word.");
+      continue;
+    }
+    const isImg = type.indexOf("image/")===0;
+    if(!isImg && f.size > CONFIG.MAX_FILE_MB*1024*1024){
+      alert(LANG==="ar"?`الملف ${f.name} أكبر من ${CONFIG.MAX_FILE_MB} ميجابايت`
+                       :`${f.name} exceeds ${CONFIG.MAX_FILE_MB} MB`); continue; }
+
+    const dataUrl = isImg ? await compressImage(f) : await readAsDataUrl(f);
+    if(!dataUrl){ alert(LANG==="ar"?"تعذّرت قراءة الملف.":"Could not read the file."); continue; }
+
+    const approx = Math.round(dataUrl.length*0.75);
+    if(approx > CONFIG.MAX_FILE_MB*1024*1024){
+      alert(LANG==="ar"?`الملف ${f.name} كبير جداً حتى بعد الضغط.`
+                       :`${f.name} is still too large after compression.`); continue; }
+
+    const outMime = /^data:([^;]+);/.exec(dataUrl);
+    files[key].push({ name:f.name, type:(outMime?outMime[1]:type), size:approx, dataUrl });
+    renderFiles(key);
+  }
+  input.value="";
+}
+function fileIcon(name,type){
+  if((type||"").indexOf("image/")===0) return null;
+  if(/pdf/i.test(type)||/\.pdf$/i.test(name)) return {t:"PDF",c:"#C62828"};
+  return {t:"DOC",c:"#1B57A5"};
+}
+function renderFiles(key){
+  const host=document.getElementById("files_"+key); if(!host) return;
+  host.innerHTML=(files[key]||[]).map((f,i)=>{
+    const ic=fileIcon(f.name,f.type);
+    const kb=f.size?Math.max(1,Math.round(f.size/1024))+" KB":"";
+    const inner = ic
+      ? `<div class="doc" style="--dc:${ic.c}"><b>${ic.t}</b><em title="${f.name}">${f.name}</em><small>${kb}</small></div>`
+      : `<img src="${f.dataUrl}" alt="${f.name}">`;
+    return `<div class="thumb${ic?" is-doc":""}">${inner}<button type="button" aria-label="remove" onclick="rmFile('${key}',${i})">×</button></div>`;
+  }).join("");
+}
+function rmFile(key,i){ files[key].splice(i,1); renderFiles(key); }
+
+function validate(){
+  const problems=[];
+  document.querySelectorAll(".field.invalid").forEach(f=>f.classList.remove("invalid"));
+  [["branch",t("fBranch")],["specialty",t("fSpec")]].forEach(([id,lbl])=>{
+    const el=document.getElementById(id);
+    if(!el.value){ el.closest(".field").classList.add("invalid"); problems.push({id,label:lbl}); }
+  });
+  const checked=[...document.querySelectorAll('#typeList input:checked')].map(c=>c.value);
+  document.getElementById("typeErr").style.display = checked.length?"none":"block";
+  if(!checked.length) problems.push({id:"typeList",label:t("s2")});
+  checked.forEach(k=>{
+    const name=t("types")[TYPE_KEYS.indexOf(k)];
+    const d=document.getElementById("desc_"+k);
+    if(!d.value.trim()){ d.closest(".field").classList.add("invalid"); problems.push({id:"desc_"+k,label:`${name} — ${t("dDesc")}`}); }
+    [["prio",t("dPriority")],["impact",t("dImpact")],["freq",t("dFreq")]].forEach(([n,lbl])=>{
+      if(!document.querySelector(`input[name="${n}_${k}"]:checked`)){
+        document.querySelector(`[data-radio="${n}_${k}"]`).classList.add("invalid");
+        problems.push({id:"detail_"+k,label:`${name} — ${lbl}`});
+      }
+    });
+  });
+  const box=document.getElementById("summary");
+  if(problems.length){
+    document.getElementById("summaryList").innerHTML =
+      problems.map(p=>`<li><a href="#" onclick="focusEl('${p.id}');return false">${p.label}</a></li>`).join("");
+    box.classList.add("show"); box.scrollIntoView({behavior:"smooth",block:"center"});
+  } else box.classList.remove("show");
+  return problems.length===0;
+}
+function focusEl(id){ const el=document.getElementById(id); if(!el)return;
+  el.scrollIntoView({behavior:"smooth",block:"center"}); try{el.focus()}catch(e){} }
+
+function collect(){
+  const base={
+    submittedAt:new Date().toISOString(),
+    doctorName:document.getElementById("docName").value.trim(),
+    branch:document.getElementById("branch").value,
+    specialty:document.getElementById("specialty").value,
+    status:"New"                       /* Issue Status Tracking — القيمة الابتدائية */
+  };
+  return [...document.querySelectorAll('#typeList input:checked')].map(c=>c.value).map(k=>{
+    const g=id=>document.getElementById(id)?.value.trim()||"";
+    const r=n=>document.querySelector(`input[name="${n}_${k}"]:checked`)?.value||"";
+    return Object.assign({},base,{
+      type:T.en.types[TYPE_KEYS.indexOf(k)],
+      details:g("desc_"+k),
+      priority:r("prio"), impact:r("impact"), frequency:r("freq"),
+      deviceName:g("dev_"+k), roomNumber:g("room_"+k),
+      itemName:g("item_"+k), alternativeAvailable:r("alt"),
+      suggestedSolution:g("sol_"+k),
+      attachments:(files[k]||[]).map(f=>({name:f.name,dataUrl:f.dataUrl}))
+    });
+  });
+}
+
+document.getElementById("form").addEventListener("submit", async e=>{
+  e.preventDefault();
+  if(!validate()) return;
+  const btn=document.getElementById("submitBtn"); btn.disabled=true;
+  btn.querySelector("span").textContent = t("sending");
+  showLoader(true);
+
+  const rows=collect();
+  const body=JSON.stringify({rows});
+  let result=null, confirmed=false;
+
+  try{
+    if(!CONFIG.ENDPOINT) throw new Error("ENDPOINT not configured");
+    const res=await fetch(CONFIG.ENDPOINT,{method:"POST",
+      headers:{"Content-Type":"text/plain;charset=utf-8"}, body, redirect:"follow"});
+    result=await res.json();
+    if(result && result.success===false) throw new Error(result.error||"server error");
+    confirmed=true;
+  }catch(err){
+    /* المتصفح منع قراءة الرد — نعيد الإرسال بوضع no-cors:
+       البيانات تُحفظ لكن لا يمكن تأكيد المرفقات                     */
+    try{
+      if(CONFIG.ENDPOINT){
+        await fetch(CONFIG.ENDPOINT,{method:"POST",mode:"no-cors",
+          headers:{"Content-Type":"text/plain;charset=utf-8"}, body});
+      } else { console.log("No ENDPOINT configured. Payload:",rows); }
+    }catch(err2){
+      showLoader(false);
+      alert(LANG==="ar"?"تعذّر الإرسال. تحقق من الاتصال وحاول مرة أخرى."
+                       :"Submission failed. Check your connection and try again.");
+      btn.disabled=false; btn.querySelector("span").textContent=t("submit"); return;
+    }
+  }
+
+  await showLoader(false);
+  document.getElementById("form").style.display="none";
+  document.querySelector(".intro").style.display="none";
+  const doneEl=document.getElementById("done");
+  doneEl.classList.remove("show"); void doneEl.offsetWidth;   /* إعادة تشغيل الحركة */
+  doneEl.classList.add("show");
+  window.scrollTo({top:0,behavior:"smooth"}); notifyHeight();
+});
+
+/* ------- شاشة الإرسال: إظهار/إخفاء ناعم ------- */
+function showLoader(on){
+  const w=document.getElementById("loadwrap");
+  if(!w) return Promise.resolve();
+  const txt=document.getElementById("loadtxt"); if(txt) txt.textContent=t("sending");
+  if(on){ w.setAttribute("aria-hidden","false"); w.classList.add("on"); return Promise.resolve(); }
+  /* حد أدنى لبقاء الشاشة حتى لا تومض، ثم تلاشٍ ناعم */
+  return new Promise(res=>{
+    w.style.transition="opacity .3s ease"; w.style.opacity="0";
+    setTimeout(()=>{ w.classList.remove("on"); w.style.opacity=""; w.style.transition="";
+                     w.setAttribute("aria-hidden","true"); res(); }, 300);
+  });
+}
+
+function clearAll(){
+  document.getElementById("form").reset();
+  document.getElementById("detailHost").innerHTML="";
+  document.querySelectorAll(".type-opt").forEach(o=>o.classList.remove("on"));
+  Object.keys(files).forEach(k=>delete files[k]);
+  document.getElementById("summary").classList.remove("show");
+}
+function resetForm(){
+  if(confirm(LANG==="ar"?"سيتم مسح جميع البيانات. هل تريد المتابعة؟":"All entries will be cleared. Continue?")) clearAll();
+}
+function newEntry(){
+  document.getElementById("done").classList.remove("show");
+  document.getElementById("form").style.display="";
+  document.querySelector(".intro").style.display="";
+  clearAll();
+  const b=document.getElementById("submitBtn"); b.disabled=false; b.querySelector("span").textContent=t("submit");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function setLang(lang){
+  LANG=lang;
+  document.documentElement.lang=lang;
+  document.documentElement.dir = lang==="ar"?"rtl":"ltr";
+  document.getElementById("btnAr").setAttribute("aria-pressed", lang==="ar");
+  document.getElementById("btnEn").setAttribute("aria-pressed", lang==="en");
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const k=el.getAttribute("data-i18n"); if(T[lang][k]!==undefined) el.innerHTML=T[lang][k]; });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el=>{
+    const k=el.getAttribute("data-i18n-ph"); if(T[lang][k]) el.placeholder=T[lang][k]; });
+  buildSpecs();
+  document.querySelectorAll("[data-type-label]").forEach(el=>{
+    el.textContent = T[lang].types[TYPE_KEYS.indexOf(el.getAttribute("data-type-label"))]; });
+  document.querySelectorAll("[data-i18n-dyn]").forEach(el=>{
+    const k=el.getAttribute("data-i18n-dyn");
+    const hasReq=!!el.querySelector(".req"), hasOpt=!!el.querySelector(".opt");
+    el.innerHTML = T[lang][k] + (hasReq?'<span class="req">*</span>':"") + (hasOpt?'<span class="opt">'+T[lang].optional+'</span>':""); });
+  document.querySelectorAll("[data-ph]").forEach(el=> el.placeholder=T[lang][el.getAttribute("data-ph")]);
+  document.querySelectorAll("#branch option").forEach(o=>{
+    const k=o.getAttribute("data-i18n"); if(k&&T[lang][k]) o.textContent=T[lang][k]; });
+  document.querySelectorAll(".detail").forEach(d=>{
+    const k=d.dataset.key;
+    setChip(d,"prio_"+k,[T[lang].pUrgent,T[lang].pMedium,T[lang].pLow]);
+    setChip(d,"impact_"+k,[T[lang].iSafety,T[lang].iDelay,T[lang].iExp,T[lang].iMinor]);
+    setChip(d,"freq_"+k,[T[lang].fOnce,T[lang].fRepeat]);
+    setChip(d,"alt_"+k,[T[lang].yes,T[lang].no,T[lang].unknown]);
+  });
+  notifyHeight();
+}
+function setChip(scope,name,labels){
+  scope.querySelectorAll(`input[name="${name}"]`).forEach((inp,i)=>{
+    const s=inp.nextElementSibling; if(s&&labels[i]!==undefined) s.innerHTML=`<i class="dot"></i>${labels[i]}`; });
+}
+
+/* ارتفاع تلقائي داخل تضمين Google Sites */
+function notifyHeight(){
+  try{ parent.postMessage({type:"resize-iframe",height:document.documentElement.scrollHeight},"*"); }catch(e){}
+}
+new ResizeObserver(notifyHeight).observe(document.body);
+
+buildTypes(); buildSpecs(); setLang("ar");
+</script>
+</body>
+</html>
