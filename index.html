@@ -889,7 +889,11 @@ document.getElementById("form").addEventListener("submit", async e=>{
   showLoader(true);
 
   const rows=collect();
-  const body=JSON.stringify({rows});
+  /* معرّف فريد للإرسالة — يُرسَل مع المحاولة الأصلية ومع إعادة المحاولة معاً،
+     فيتعرّف الخادم أنهما إرسالة واحدة ولا يُنشئ بلاغاً مكرراً.               */
+  const submissionId = (crypto.randomUUID ? crypto.randomUUID()
+    : Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,10));
+  const body=JSON.stringify({ submissionId, rows });
   let result=null, confirmed=false;
 
   try{
