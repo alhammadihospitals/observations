@@ -215,13 +215,14 @@ td.det{max-width:340px;min-width:220px;color:var(--ink);line-height:1.6}
 .modal{position:fixed;inset:0;z-index:80;background:rgba(0,40,80,.45);display:none;
   place-items:center;padding:20px;backdrop-filter:blur(3px)}
 .modal.on{display:grid}
-.modal-card{background:#fff;border-radius:20px;width:min(700px,100%);max-height:88vh;overflow:auto;
+.modal-card{background:#fff;border-radius:20px;width:min(700px,100%);max-height:88vh;display:flex;flex-direction:column;overflow:hidden;
   box-shadow:0 30px 70px rgba(0,40,80,.35)}
 .modal-hd{padding:20px 24px;border-bottom:1px solid var(--line-2);display:flex;justify-content:space-between;align-items:center;gap:12px}
 .modal-hd h3{margin:0;font-size:17px;color:var(--navy)}
 .modal-hd button{border:0;background:transparent;font-size:24px;cursor:pointer;color:var(--ink-3);line-height:1}
-.modal-bd{padding:20px 24px}
+.modal-bd{padding:20px 24px;overflow-y:auto;flex:1;min-height:0}
 .rep-list{display:grid;gap:9px}
+.rep-list.compact{max-height:250px;overflow-y:auto;padding-inline-end:4px}
 .rep{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:var(--r);
   padding:13px 15px;cursor:pointer;transition:.15s;background:#fff;text-align:start;width:100%}
 .rep:hover{border-color:var(--brand);background:var(--blue-050)}
@@ -376,6 +377,17 @@ td.det{max-width:340px;min-width:220px;color:var(--ink);line-height:1.6}
     </div>
     <div class="modal-bd">
       <div class="rep-list" id="repList"></div>
+      <div class="rep-types" id="repTypes" hidden>
+        <div class="rt-hd">
+          <span>أنواع الملاحظات المشمولة</span>
+          <div class="rt-acts">
+            <button type="button" class="lnk" id="rtAll">تحديد الكل</button>
+            <button type="button" class="lnk" id="rtNone">إلغاء الكل</button>
+          </div>
+        </div>
+        <div class="rt-grid" id="rtGrid"></div>
+        <p class="rt-note" id="rtNote"></p>
+      </div>
     </div>
     <div class="modal-ft">
       <button class="btn" onclick="closeReports()">إلغاء</button>
@@ -418,6 +430,24 @@ td.det{max-width:340px;min-width:220px;color:var(--ink);line-height:1.6}
   display:flex;align-items:center;justify-content:space-between;padding:0 14mm;
   font-size:8pt;color:#7E90A6}
 .pf b{color:#004C85;font-weight:600}
+
+/* ---------- اختيار أنواع الملاحظات في نافذة التقارير ---------- */
+.rep-types{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.rep-types .rt-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.rep-types .rt-hd > span{font-size:13.5px;font-weight:700;color:var(--navy)}
+.rep-types .rt-acts{display:flex;gap:6px}
+.rep-types .lnk{background:none;border:0;color:var(--blue-600);font:inherit;font-size:12.5px;
+  font-weight:600;cursor:pointer;padding:3px 6px;border-radius:6px}
+.rep-types .lnk:hover{background:var(--blue-050)}
+.rt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.rt-grid label{display:flex;align-items:center;gap:9px;padding:9px 11px;border:1px solid var(--line);
+  border-radius:10px;font-size:13px;color:var(--ink);cursor:pointer;background:#fff;transition:.15s}
+.rt-grid label:hover{border-color:var(--blue);background:var(--blue-050)}
+.rt-grid input{width:16px;height:16px;accent-color:var(--blue-600);cursor:pointer;flex:none}
+.rt-grid label.off{color:var(--ink-3);background:#FAFCFE}
+.rt-grid .cnt{margin-inline-start:auto;font-size:11.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.rt-note{margin:10px 0 0;font-size:12.5px;color:var(--ink-3)}
+.rt-note.warn{color:#B04A2F;font-weight:600}
 
 /* ---------- صفحة الغلاف ---------- */
 .cover-page{background:#fff;position:relative;overflow:hidden}
@@ -584,6 +614,7 @@ const L_TYPE = {
   "Drugs Observation":"عدم توفر أدوية",
   "Others":"أخرى"
 };
+const TYPE_ORDER = Object.keys(L_TYPE);
 const L_PRIO   = { "Urgent":"عاجل", "Medium":"متوسط", "Low":"منخفض" };
 const L_IMPACT = { "Patient Safety Impact":"سلامة المريض", "Service Delay":"تأخير الخدمة",
                    "Patient Experience Impact":"تجربة المريض", "Minor Operational Issue":"تشغيلي بسيط" };
@@ -1158,10 +1189,62 @@ function buildReportList(){
      </button>`).join("");
   $$("#repList .rep").forEach(b => b.addEventListener("click", () => {
     $$("#repList .rep").forEach(x=>x.classList.remove("on"));
-    b.classList.add("on"); chosenReport = b.dataset.k;
+    b.classList.add("on"); chosenReport = b.dataset.k; toggleTypePicker();
   }));
 }
-function openReports(){ $("#repModal").classList.add("on"); }
+/* الأنواع المختارة للتقرير التنفيذي — الكل افتراضياً */
+let REP_TYPES = new Set(TYPE_ORDER);
+
+function buildTypePicker(){
+  const counts = {};
+  ROWS.forEach(r => { counts[r.type] = (counts[r.type]||0) + 1; });
+  $("#rtGrid").innerHTML = TYPE_ORDER.map(t => `
+    <label data-t="${esc(t)}">
+      <input type="checkbox" value="${esc(t)}" ${REP_TYPES.has(t)?"checked":""}>
+      <span>${esc(tr(L_TYPE,t))}</span>
+      <span class="cnt">${counts[t]||0}</span>
+    </label>`).join("");
+  $$("#rtGrid input").forEach(cb => cb.addEventListener("change", () => {
+    cb.checked ? REP_TYPES.add(cb.value) : REP_TYPES.delete(cb.value);
+    syncTypePicker();
+  }));
+  $("#rtAll").onclick  = () => { REP_TYPES = new Set(TYPE_ORDER); buildTypePicker(); };
+  $("#rtNone").onclick = () => { REP_TYPES = new Set(); buildTypePicker(); };
+  syncTypePicker();
+}
+
+function syncTypePicker(){
+  $$("#rtGrid label").forEach(l => l.classList.toggle("off", !REP_TYPES.has(l.dataset.t)));
+  const n = typeFilteredRows().length;
+  const note = $("#rtNote");
+  if (!REP_TYPES.size){
+    note.className = "rt-note warn";
+    note.textContent = "لم تختاري أي نوع — لن يُنشأ التقرير.";
+  } else if (REP_TYPES.size === TYPE_ORDER.length){
+    note.className = "rt-note";
+    note.textContent = `كل الأنواع مشمولة · ${n} ملاحظة.`;
+  } else {
+    note.className = "rt-note";
+    note.textContent = `${REP_TYPES.size} من ${TYPE_ORDER.length} أنواع · ${n} ملاحظة ستدخل التقرير.`;
+  }
+  $("#btnBuildReport").disabled = !REP_TYPES.size;
+}
+
+/* الصفوف بعد تطبيق اختيار الأنواع — تُستخدم في التقرير التنفيذي والملخص */
+function typeFilteredRows(){
+  if (REP_TYPES.size === TYPE_ORDER.length) return ROWS;
+  return ROWS.filter(r => REP_TYPES.has(r.type));
+}
+
+/* يظهر المحدِّد للتقريرين التنفيذيين فقط */
+function toggleTypePicker(){
+  const on = chosenReport === "executive" || chosenReport === "brief";
+  $("#repTypes").hidden = !on;
+  $("#repList").classList.toggle("compact", on);
+  if (on) syncTypePicker(); else $("#btnBuildReport").disabled = false;
+}
+
+function openReports(){ buildTypePicker(); toggleTypePicker(); $("#repModal").classList.add("on"); }
 function closeReports(){ $("#repModal").classList.remove("on"); }
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeReports(); });
 
@@ -1500,6 +1583,9 @@ function renumberPages(root){
    ============================================================================ */
 function buildAndPrint(){
   if (!ROWS.length){ alert("لا توجد بيانات ضمن الفلاتر الحالية."); return; }
+  if ((chosenReport === "executive" || chosenReport === "brief") && !typeFilteredRows().length){
+    alert("لا توجد ملاحظات ضمن الأنواع المختارة."); return;
+  }
   const html = ({
     executive: repExecutive, brief: repBrief, urgent: repUrgent, safety: repSafety, supply: repSupply,
     equipment: repEquipment, branch: repBranch, specialty: repSpecialty, recurring: repRecurring
@@ -1517,12 +1603,16 @@ function repExecutive(withDetail){
   const detail = withDetail !== false;
   const T = detail ? "التقرير التنفيذي لملاحظات الأطباء" : "الملخص التنفيذي لملاحظات الأطباء";
   const S = "";
-  const total=ROWS.length,
-        urgentOpen=ROWS.filter(r=>r.prio==="Urgent"&&r.status!=="Resolved").length,
-        closed=ROWS.filter(r=>r.status==="Resolved").length,
-        safety=ROWS.filter(r=>r.impact==="Patient Safety Impact").length,
-        doctors=new Set(ROWS.map(r=>r.doctor)).size,
-        repeated=ROWS.filter(r=>r.freq==="Repeated / ongoing").length,
+  /* يحترم اختيار أنواع الملاحظات من نافذة التقارير */
+  const SET = typeFilteredRows();
+  const typesPicked = REP_TYPES.size < TYPE_ORDER.length
+    ? TYPE_ORDER.filter(t => REP_TYPES.has(t)).map(t => tr(L_TYPE,t)) : null;
+  const total=SET.length,
+        urgentOpen=SET.filter(r=>r.prio==="Urgent"&&r.status!=="Resolved").length,
+        closed=SET.filter(r=>r.status==="Resolved").length,
+        safety=SET.filter(r=>r.impact==="Patient Safety Impact").length,
+        doctors=new Set(SET.map(r=>r.doctor)).size,
+        repeated=SET.filter(r=>r.freq==="Repeated / ongoing").length,
         rate=total?Math.round(closed/total*100):0;
   const fl = activeFilterLines();
 
@@ -1542,21 +1632,22 @@ function repExecutive(withDetail){
       {l:"بلاغات مفتوحة",v:total-closed}
     ]) +
     (fl.length ? `<div class="note"><b>الفلاتر المطبّقة:</b> ${esc(fl.join(" · "))}</div>` : "") +
+    (typesPicked ? `<div class="note"><b>أنواع الملاحظات المشمولة:</b> ${esc(typesPicked.join(" · "))}</div>` : "") +
     subH(1,"توزيع الأولوية") +
     pTable(["الأولوية","العدد","النسبة"],
       ["Urgent","Medium","Low"].map(p=>{
-        const n=ROWS.filter(r=>r.prio===p).length;
+        const n=SET.filter(r=>r.prio===p).length;
         return [pPrio(p), `<span class="num">${n}</span>`, `<span class="num">${total?Math.round(n/total*100):0}%</span>`];
       }), ["40%","30%","30%"])
   );
 
   blocks.push(
     secH(2,"التحليل حسب النوع والأثر") +
-    subH(1,"الملاحظات حسب النوع") + pBars(groupBy(ROWS,r=>r.type), L_TYPE) +
-    subH(2,"الملاحظات حسب الأثر") + pBars(groupBy(ROWS,r=>r.impact), L_IMPACT)
+    subH(1,"الملاحظات حسب النوع") + pBars(groupBy(SET,r=>r.type), L_TYPE) +
+    subH(2,"الملاحظات حسب الأثر") + pBars(groupBy(SET,r=>r.impact), L_IMPACT)
   );
 
-  const trend = trendSeries(ROWS);
+  const trend = trendSeries(SET);
   blocks.push(
     secH(3,"الاتجاه الزمني والفروع") +
     subH(1,"تطور الملاحظات شهرياً") +
@@ -1567,12 +1658,12 @@ function repExecutive(withDetail){
           return [monthLabel(d[0]), `<span class="num">${d[1]}</span>`, `<span class="num">${diff}</span>`];
         }), ["40%","30%","30%"])
       : `<p class="para">تحتاج شهرين على الأقل لعرض الاتجاه.</p>`) +
-    subH(2,"الملاحظات حسب الفرع") + pBars(groupBy(ROWS,r=>r.branch).map(([k,v])=>[brName(k),v]), null) +
-    subH(3,"أكثر عشرة تخصصات مشاركة") + pBars(groupBy(ROWS,r=>r.spec).slice(0,10), L_SPEC)
+    subH(2,"الملاحظات حسب الفرع") + pBars(groupBy(SET,r=>r.branch).map(([k,v])=>[brName(k),v]), null) +
+    subH(3,"أكثر عشرة تخصصات مشاركة") + pBars(groupBy(SET,r=>r.spec).slice(0,10), L_SPEC)
   );
 
   if (detail){
-    const sorted=[...ROWS].sort((a,b)=>(PRIO_ORDER[a.prio]??9)-(PRIO_ORDER[b.prio]??9) || (b.ts?.getTime()||0)-(a.ts?.getTime()||0));
+    const sorted=[...SET].sort((a,b)=>(PRIO_ORDER[a.prio]??9)-(PRIO_ORDER[b.prio]??9) || (b.ts?.getTime()||0)-(a.ts?.getTime()||0));
     const rows = sorted.map(r=>[
       `<span class="num">${shortDate(r.ts)}</span>`, `<span class="num">${esc(r.id)}</span>`,
       esc(r.doctor), esc(brName(r.branch)), esc(tr(L_TYPE,r.type)),
@@ -1584,7 +1675,7 @@ function repExecutive(withDetail){
     ).forEach(b=>blocks.push(b));
   } else {
     /* بديل السجل: أبرز البلاغات العاجلة المفتوحة في أسطر معدودة */
-    const top = ROWS.filter(r=>r.prio==="Urgent"&&r.status!=="Resolved")
+    const top = SET.filter(r=>r.prio==="Urgent"&&r.status!=="Resolved")
                     .sort((a,b)=>(a.ts?.getTime()||0)-(b.ts?.getTime()||0)).slice(0,8);
     blocks.push(
       secH(4,"ما يستدعي قراراً") +
