@@ -23,7 +23,7 @@
   --on-blue:#FFFFFF; --on-blue-soft:#DCE9F7; --on-blue-dim:#B9CFE9;
   --veil:rgba(255,255,255,.14); --veil-2:rgba(255,255,255,.20);
   --veil-3:rgba(255,255,255,.28); --veil-line:rgba(255,255,255,.34);
-  --cta:#14538F; --cta-hover:#0E447A;
+  --cta:#14538F; --cta-hover:#0E447A; --sel:#174A8C;
   --brand:#0066B0; --navy:#004C85; --band:#33529C;
   --ink:#10293F; --ink-2:#4A5F79; --ink-3:#7387A0;
   --line:#D8E5F1; --blue-050:#EAF3FA;
@@ -67,12 +67,17 @@ body{background:var(--sheet-outer);color:var(--ink);
 /* ------------------------------ الترويسة ------------------------------ */
 .band{position:relative;padding:48px 26px 30px;text-align:center}
 .hh-logo{display:block;height:36px;width:auto;color:var(--brand)}
-.lang{position:absolute;top:16px;inset-inline-start:20px;display:inline-flex;background:var(--veil);
-  border:1px solid var(--veil-line);border-radius:999px;padding:3px;backdrop-filter:blur(4px)}
-.lang button{border:0;background:transparent;color:#EAF2FC;font:inherit;font-size:12.5px;
-  font-weight:800;letter-spacing:1px;padding:6px 16px;min-width:50px;border-radius:999px;
-  cursor:pointer;min-height:34px;transition:.18s}
-.lang button[aria-pressed="true"]{background:#fff;color:var(--sheet-3)}
+.lang{position:absolute;top:10px;left:22px;z-index:7;display:inline-flex;
+  background:rgba(0,30,66,.28);border:1px solid var(--veil-line);border-radius:999px;padding:2px;
+  backdrop-filter:blur(4px)}
+/* صغير جداً في الزاوية العليا اليسرى فوق البطاقة، ثابت المكان في اللغتين —
+   ومساحة اللمس حوله أكبر من شكله */
+.lang button{position:relative;border:0;background:transparent;color:#fff;font:inherit;font-size:10.5px;
+  font-weight:800;letter-spacing:.5px;line-height:1;padding:0 9px;min-width:32px;height:24px;
+  border-radius:999px;cursor:pointer;transition:.18s;-webkit-tap-highlight-color:transparent;
+  touch-action:manipulation}
+.lang button::after{content:"";position:absolute;inset:-10px -2px}
+.lang button[aria-pressed="true"]{background:#fff;color:var(--sel);box-shadow:0 1px 4px rgba(0,30,66,.3)}
 .lang button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .band h1{margin:0;color:var(--on-blue);font-size:clamp(27px,4.2vw,42px);font-weight:600;
   letter-spacing:0;line-height:1.35;text-wrap:balance}
@@ -86,7 +91,6 @@ html[dir="ltr"] .band h1{letter-spacing:-.4px;font-weight:700}
 @media(max-width:560px){
   .band{padding:40px 18px 24px}
   .band-intro{font-size:14.5px;line-height:1.95;margin-top:18px}
-  .lang{top:12px;inset-inline-start:14px}
 }
 
 /* ------------------------------ الجسم ------------------------------ */
@@ -169,32 +173,41 @@ select{appearance:none;background-image:url("data:image/svg+xml;charset=utf-8,%3
   background-repeat:no-repeat;background-position:left 13px center;background-size:15px;
   padding-inline-start:38px}
 html[dir="ltr"] select{background-position:right 13px center;padding-inline-start:13px;padding-inline-end:38px}
+html[dir="rtl"] select{padding-inline-start:13px;padding-inline-end:38px}
 
-/* اختيارات بيضاء فوق الأزرق */
-.opts{display:flex;flex-wrap:wrap;gap:9px}
-.opt-btn{position:relative;display:inline-flex;align-items:center;gap:9px;
-  background:rgba(255,255,255,.92);border:1.5px solid transparent;border-radius:999px;
-  padding:10px 20px;cursor:pointer;font-size:14px;font-weight:700;color:#33507A;
-  transition:.16s;min-height:46px;user-select:none;box-shadow:0 1px 2px rgba(0,0,0,.07)}
+/* الاختيارات — غير المختار زجاجي بنص أبيض ودائرة فارغة،
+   والمختار أبيض مصمت بنص كحلي وعلامة صح. الفرق واضح من أول نظرة. */
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt-btn{position:relative;display:inline-flex;align-items:center;gap:10px;
+  background:rgba(255,255,255,.10);border:1.5px solid rgba(255,255,255,.55);border-radius:999px;
+  padding:10px 20px;padding-inline-start:14px;cursor:pointer;font-size:14.5px;font-weight:700;
+  color:#fff;line-height:1.4;min-height:48px;user-select:none;
+  transition:background .16s,color .16s,border-color .16s,box-shadow .16s;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .opt-btn input{position:absolute;opacity:0;pointer-events:none}
-.opt-btn .dot{width:10px;height:10px;border-radius:50%;background:#33507A;opacity:.45;
-  flex:none;transition:.16s}
-.opt-btn:hover{background:#fff}
-.opt-btn.on{background:#fff;border-color:var(--sheet-3);color:var(--sheet-3);font-weight:800;
-  box-shadow:0 0 0 3px rgba(255,255,255,.5)}
-.opt-btn.on .dot{background:var(--sheet-3);opacity:1}
-.opt-btn:focus-within{outline:3px solid #fff;outline-offset:2px}
+.opt-btn .dot{position:relative;width:22px;height:22px;border-radius:50%;flex:none;
+  border:2px solid rgba(255,255,255,.8);background:transparent;transition:.16s}
+.opt-btn .dot::after{content:"";position:absolute;left:50%;top:45%;width:5px;height:10px;
+  border:solid #fff;border-width:0 2.5px 2.5px 0;
+  transform:translate(-50%,-50%) rotate(45deg) scale(0);transition:transform .16s}
+@media(hover:hover){ .opt-btn:hover{background:rgba(255,255,255,.2);border-color:#fff} }
+.opt-btn.on,.opt-btn.on:hover{background:#fff;border-color:#fff;color:var(--sel);
+  box-shadow:0 6px 18px rgba(0,30,66,.30)}
+.opt-btn.on .dot{background:var(--sel);border-color:var(--sel)}
+.opt-btn.on .dot::after{transform:translate(-50%,-50%) rotate(45deg) scale(1)}
+.opt-btn:has(input:focus-visible){outline:3px solid #fff;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.opt-btn,.opt-btn .dot,.opt-btn .dot::after{transition:none}}
 
 /* نعم / لا */
 .opts.yn{gap:12px;max-width:520px}
-.opts.yn .opt-btn{flex:1;min-width:150px;justify-content:flex-start;padding:15px 18px;
-  border-radius:16px;font-size:15.5px;font-weight:800;gap:12px}
+.opts.yn .opt-btn{flex:1;min-width:150px;justify-content:flex-start;padding:14px 18px;
+  padding-inline-start:16px;border-radius:16px;font-size:16px;gap:12px;min-height:60px}
 .opts.yn .opt-btn .ic{flex:none;width:30px;height:30px;border-radius:50%;display:grid;
-  place-items:center;background:#E7EEF7;transition:.16s}
-.opts.yn .opt-btn .ic svg{width:16px;height:16px;stroke:#7E96B2;stroke-width:3;fill:none;
-  stroke-linecap:round;stroke-linejoin:round;transition:.16s}
-.opts.yn .opt-btn.on .ic{background:var(--sheet-3)}
-.opts.yn .opt-btn.on .ic svg{stroke:#fff}
+  place-items:center;background:transparent;border:2px solid rgba(255,255,255,.8);transition:.16s}
+.opts.yn .opt-btn .ic svg{width:16px;height:16px;stroke:#fff;stroke-width:3.2;fill:none;
+  stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .16s}
+.opts.yn .opt-btn.on .ic{background:var(--sel);border-color:var(--sel)}
+.opts.yn .opt-btn.on .ic svg{opacity:1}
 
 /* بطاقات الملاحظات */
 .cards{margin-top:24px;display:grid;gap:14px;max-width:760px}
@@ -314,6 +327,86 @@ html[dir="rtl"] .btn svg.arw{transform:scaleX(-1)}
 .ask-row .btn-dgr{background:var(--red);color:#fff}
 .ask-row .btn-dgr:hover{background:#A41F1F}
 
+/* ==========================================================================
+   الجوال — الأطباء يعبّئون من الجوال: عمود واحد، أزرار بحجم الإصبع،
+   زر اللغة في سطر مستقل، وحقول بخط 16px حتى لا يكبّر آيفون الصفحة عند الكتابة.
+   ========================================================================== */
+.btn,.add,.del,.rev-grp .edit{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@media(max-width:600px){
+  body{font-size:15.5px}
+
+  /* الترويسة */
+  .band{padding:40px 16px 22px}
+  .band h1{font-size:26px}
+  .band-intro{font-size:14.5px;line-height:1.9;margin-top:16px}
+  .lang{top:4px;left:10px}
+  /* بعد الصفحة الأولى: عنوان صغير فقط لتبدأ الأسئلة أعلى الشاشة */
+  .shell.inner .band{padding:30px 16px 12px}
+  .shell.inner .band h1{font-size:18px;font-weight:700;line-height:1.4}
+  .shell.inner .band h1::after{display:none}
+
+  /* المحتوى */
+  .prog{padding:14px 16px 0}
+  .stage{padding:18px 16px 4px;min-height:0}
+  h2.sec{font-size:20px;margin-bottom:18px}
+  p.q{margin:-12px 0 20px;font-size:15.5px}
+  .intro{padding:16px}
+  .field{margin-bottom:18px}
+  .lbl{font-size:14.5px;margin-bottom:8px}
+  input[type=text],textarea,select{font-size:16px;min-height:52px;padding-top:13px;padding-bottom:13px}
+  textarea{min-height:112px}
+
+  /* الاختيارات: خياران جنباً إلى جنب، وثلاثة فأكثر صفوفاً بعرض الشاشة */
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .opt-btn{width:100%;min-height:52px;border-radius:14px;padding:10px 14px;font-size:15.5px;
+    justify-content:flex-start}
+  .opt-btn:first-child:nth-last-child(n+3),
+  .opt-btn:first-child:nth-last-child(n+3) ~ .opt-btn{grid-column:1 / -1}
+  .opts.yn{max-width:none;gap:10px}
+  .opts.yn .opt-btn{min-width:0;min-height:60px;padding:12px 14px;font-size:16.5px}
+
+  /* بطاقات الملاحظات */
+  .cards{margin-top:20px}
+  .card-h{padding:8px 12px;padding-inline-start:14px}
+  .card-b{padding:16px 14px 2px}
+  .del{min-height:44px;padding:0 16px;font-size:13.5px}
+  .add{min-height:54px;font-size:15px}
+
+  /* المراجعة */
+  .rev-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .rev-cell{padding:11px 13px}
+  .rev-cell .v{font-size:14.5px;line-height:1.6}
+  .rev-tot{padding:14px 16px}
+  .rev-grp > h4{padding:8px 12px;padding-inline-start:14px}
+  .rev-grp .edit{min-height:44px;padding:0 16px;font-size:13.5px}
+
+  /* التنقل: السابق والتالي في سطر واحد قريب من الإبهام */
+  .nav{flex-direction:row;align-items:center;gap:10px;padding:16px;margin-top:22px}
+  .nav .btn{width:auto;min-width:0;height:56px;padding:0 14px;font-size:16px}
+  .nav .btn-main{flex:1 1 auto}
+  .nav .btn-ghost{flex:0 0 36%}
+  .nav .spacer{display:none}
+
+  .ask-box{padding:24px 18px 18px}
+  .ask-row .btn{height:52px}
+  .thanks{padding:44px 18px 52px}
+  .thanks h2{font-size:24px}
+}
+@media(max-width:350px){
+  /* شاشات ضيقة جداً: الشعار وزر اللغة أصغر قليلاً حتى لا يتلامسا */
+  .logo-badge{padding:9px 16px}
+  .logo-badge .hh-logo{height:24px}
+  .lang{left:6px}
+  .lang button{min-width:28px;padding:0 7px}
+}
+@media(max-width:340px){
+  .opts,.rev-grid{grid-template-columns:1fr}
+  .opts.yn{grid-template-columns:1fr 1fr}
+}
+@media(hover:none){
+  .btn-main:hover{transform:none;background:#fff;box-shadow:0 5px 16px rgba(0,30,66,.22)}
+}
+
 </style>
 </head>
 <body>
@@ -328,13 +421,13 @@ html[dir="rtl"] .btn svg.arw{transform:scaleX(-1)}
 
 <div class="page">
   <div class="logo-badge"><svg class="hh-logo" role="img" aria-label="Al Hammadi Hospitals" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1400.07 286.56"> <defs> <symbol id="HH_P_H_Logo_hospitals_" data-name="HH_P_H_Logo(hospitals) " viewBox="0 0 1414.21 289.45"> <g> <use width="163.93" height="145.71" transform="translate(1088.5815) scale(1.9864)" xlink:href="#HH_P_ICON"/> <g> <rect fill="currentColor" x="397.41" y="40.42" width="12.85" height="73.55"/> <path fill="currentColor" d="M218.81,113.91c5.9,0,11.11-2.14,15.19-6.07,4.82,4.68,12.19,7.4,20.41,7.4,7.46,0,14.16-3.45,18.71-8.9,1.99,2.67,6.99,7.68,16.49,7.68l90.18-.04V40.42h-12.85v60.8h-18.09c-6.15-6.06-9.17-20.41-13.22-26.73-12.36-19.28-36.12-11.83-39.17-10.02l3.18,11.08c3.27-1.54,14.88-3.77,22.37,2.64,5.11,4.07,8.14,17.95,11.92,23.03,0,0-42.72,0-42.72,0-9.5,0-11.99-7.79-11.99-11.83,0-14.26-11.13-25.86-24.81-25.86-20.31,0-23.77,18.36-25.24,26.21-.31,1.65-2.08,11.19-9.99,11.42l-37.86.06v-60.8h-12.85v73.55l50.35-.06ZM254.4,76.49c6.53,0,11.85,5.78,11.85,12.9s-5.32,13.1-11.85,13.1c-9.08,0-13.35-5.79-13.45-6.4,0-2.63,1.72-19.6,13.45-19.6Z"/> <path fill="currentColor" d="M155.92,101.18h-.03c-.56-19.97-14.41-35.44-32.01-35.44h-13.1v12.79h6.81c15.88,0,23.52,7.02,24.43,22.65h-38.17v12.79h52.07v-12.79Z"/> <path fill="currentColor" d="M29.3,176.35L0,241.67h14l5.41-12.69h33.69l5.41,12.69h14.09l-29.21-65.32h-14.09ZM24.17,217.59l12.13-28.46,12.13,28.46h-24.26Z"/> <rect fill="currentColor" x="78.58" y="176.35" width="12.41" height="65.32"/> <polygon fill="currentColor" points="170.1 202.57 138.93 202.57 138.93 176.35 126.06 176.35 126.06 241.67 138.93 241.67 138.93 214.42 170.1 214.42 170.1 241.67 182.98 241.67 182.98 176.35 170.1 176.35 170.1 202.57"/> <path fill="currentColor" d="M231.04,201.08c-3.73-4.2-9.42-6.53-15.96-6.53-13.25,0-22.4,9.89-22.4,24.08s9.15,24.08,22.4,24.08c6.53,0,12.13-2.33,15.96-6.63l.84,5.6h10.73v-46.1h-10.73l-.84,5.5ZM217.61,231.87c-7.37,0-12.6-5.51-12.6-13.25s5.23-13.25,12.6-13.25,12.69,5.51,12.69,13.25-5.23,13.25-12.69,13.25Z"/> <path fill="currentColor" d="M309.81,194.64c-7.09,0-12.5,2.61-16.14,7.65-2.8-4.76-8.02-7.65-14.37-7.65-5.41,0-10.08,2.33-13.16,6.34l-.84-5.41h-10.73v46.1h12.41v-25.38c0-6.53,4.01-10.82,9.99-10.82,5.5,0,8.58,3.64,8.58,10.17v26.04h12.32v-25.38c0-6.53,4.01-10.82,9.99-10.82,5.5,0,8.58,3.64,8.58,10.17v26.04h12.41v-27.43c0-12.22-7.28-19.6-19.04-19.6Z"/> <path fill="currentColor" d="M395.39,194.64c-7.09,0-12.5,2.61-16.14,7.65-2.8-4.76-8.02-7.65-14.37-7.65-5.41,0-10.08,2.33-13.16,6.34l-.84-5.41-10.73.87v45.23h12.41v-25.38c0-6.53,4.01-10.82,9.99-10.82,5.5,0,8.58,3.64,8.58,10.17v26.04h12.32v-25.38c0-6.53,4.01-10.82,9.99-10.82,5.5,0,8.58,3.64,8.58,10.17v26.04h12.41v-27.43c0-12.22-7.28-19.6-19.04-19.6Z"/> <path fill="currentColor" d="M461.28,201.08c-3.73-4.2-9.42-6.53-15.96-6.53-13.25,0-22.4,9.89-22.4,24.08s9.15,24.08,22.4,24.08c6.53,0,12.13-2.33,15.96-6.63l.84,5.6h10.73v-46.1h-10.73l-.84,5.5ZM447.84,231.87c-7.37,0-12.6-5.51-12.6-13.25s5.23-13.25,12.6-13.25,12.69,5.51,12.69,13.25-5.23,13.25-12.69,13.25Z"/> <path fill="currentColor" d="M519.51,200.24c-3.73-3.64-9.05-5.69-15.12-5.69-13.25,0-22.39,9.89-22.39,24.08s9.15,24.08,22.39,24.08c6.63,0,12.22-2.33,15.96-6.63l.84,5.6h10.73v-65.32h-12.41v23.89ZM506.91,231.87c-7.37,0-12.6-5.51-12.6-13.25s5.22-13.25,12.6-13.25,12.69,5.51,12.69,13.25-5.23,13.25-12.69,13.25Z"/> <rect fill="currentColor" x="543.87" y="195.57" width="12.41" height="46.1"/> <polygon fill="currentColor" points="636.44 202.57 605.28 202.57 605.28 176.35 592.4 176.35 592.4 241.67 605.28 241.67 605.28 214.42 636.44 214.42 636.44 241.67 649.32 241.67 649.32 176.35 636.44 176.35 636.44 202.57"/> <path fill="currentColor" d="M683.95,194.54c-15.21,0-24.92,9.98-24.92,24.08s9.7,24.08,24.92,24.08,24.91-9.98,24.91-24.08-9.7-24.08-24.91-24.08ZM683.95,231.87c-7.65,0-12.6-5.88-12.6-13.25s4.95-13.25,12.6-13.25,12.6,5.88,12.6,13.25-4.94,13.25-12.6,13.25Z"/> <path fill="currentColor" d="M735.93,213.3c-5.69-.56-8.03-1.87-8.03-4.38,0-2.8,2.99-4.29,8.77-4.29,4.76,0,9.05,1.12,12.88,3.54l5.04-8.58c-4.85-3.26-11.29-5.22-18.48-5.22-12.32,0-20.34,5.88-20.34,14.56s7.09,13.53,18.94,14.46c6.35.56,8.87,1.87,8.87,4.66s-2.89,4.29-7.84,4.29c-5.88,0-12.13-1.77-16.42-4.76l-5.13,8.77c5.88,4.2,12.97,6.53,21,6.53,12.69,0,20.62-5.88,20.62-14.84s-6.53-13.44-19.88-14.74Z"/> <path fill="currentColor" d="M987.3,213.3c-5.69-.56-8.03-1.87-8.03-4.38,0-2.8,2.99-4.29,8.77-4.29,4.76,0,9.05,1.12,12.88,3.54l5.04-8.58c-4.85-3.26-11.29-5.22-18.48-5.22-12.32,0-20.34,5.88-20.34,14.56s7.09,13.53,18.94,14.46c6.35.56,8.87,1.87,8.87,4.66s-2.89,4.29-7.84,4.29c-5.88,0-12.13-1.77-16.42-4.76l-5.13,8.77c5.88,4.2,12.97,6.53,21,6.53,12.69,0,20.62-5.88,20.62-14.84s-6.53-13.44-19.88-14.74Z"/> <path fill="currentColor" d="M792.02,194.54c-6.53,0-12.22,2.33-15.96,6.53l-.84-5.5h-10.73v66.72h12.41v-25.38c3.73,3.73,9.05,5.79,15.12,5.79,13.25,0,22.4-9.89,22.4-24.08s-9.15-24.08-22.4-24.08ZM789.5,231.87c-7.46,0-12.69-5.51-12.69-13.25s5.23-13.25,12.69-13.25,12.6,5.51,12.6,13.25-5.22,13.25-12.6,13.25Z"/> <rect fill="currentColor" x="823.56" y="195.57" width="12.41" height="46.1"/> <path fill="currentColor" d="M870.88,231.68c-3.73,0-5.88-2.15-5.88-6.34v-19.6h12.41v-10.17h-12.41v-13.2h-12.32v13.2h-8.3v10.17h8.3v19.6c0,12.04,6.25,17.08,15.68,17.08,4.1,0,7.46-.65,11.29-2.43l-3.27-9.61c-1.59.75-3.73,1.31-5.5,1.31Z"/> <path fill="currentColor" d="M922.21,201.08c-3.73-4.2-9.42-6.53-15.96-6.53-13.25,0-22.4,9.89-22.4,24.08s9.14,24.08,22.4,24.08c6.53,0,12.13-2.33,15.96-6.63l.84,5.6h10.73v-46.1h-10.73l-.84,5.5ZM908.77,231.87c-7.37,0-12.6-5.51-12.6-13.25s5.23-13.25,12.6-13.25,12.69,5.51,12.69,13.25-5.22,13.25-12.69,13.25Z"/> <rect fill="currentColor" x="945.73" y="176.35" width="12.41" height="65.32"/> <path fill="currentColor" d="M78.53,92.64l-20.53-7.12c.61-3.95,4.04-7,8.17-7h20.94v-12.77h-20.94c-11.6,0-21.04,9.44-21.04,21.04,0,4.66,2.96,8.82,7.36,10.34l21.85,7.5c1.68.59,2.8,2.17,2.8,3.94,0,2.3-1.87,4.16-4.16,4.16H28.51c-7.12,0-12.91-5.79-12.91-12.91v-16.52H2.84v16.52c0,14.16,11.52,25.67,25.67,25.67h44.47c9.34,0,16.94-7.59,16.94-16.93,0-7.2-4.57-13.55-11.38-15.92Z"/> <path fill="currentColor" d="M550.08,175.21c-3.99,0-7.23,3.23-7.23,7.23s3.23,7.23,7.23,7.23,7.23-3.23,7.23-7.23-3.23-7.23-7.23-7.23Z"/> <path fill="currentColor" d="M829.77,175.21c-3.99,0-7.23,3.23-7.23,7.23s3.23,7.23,7.23,7.23,7.23-3.23,7.23-7.23-3.23-7.23-7.23-7.23Z"/> <circle fill="currentColor" cx="747.63" cy="33.54" r="6.38"/> <path fill="currentColor" d="M62.71,143.16c.98-5.19-3.48-9.66-8.68-8.67-2.88.55-5.24,2.91-5.79,5.79-.98,5.19,3.48,9.66,8.67,8.67,2.88-.55,5.24-2.91,5.79-5.79Z"/> <path fill="currentColor" d="M44.5,143.16c.98-5.19-3.48-9.66-8.68-8.67-2.88.55-5.24,2.91-5.79,5.79-.98,5.19,3.48,9.66,8.68,8.67,2.88-.55,5.24-2.91,5.79-5.79Z"/> <g> <path fill="currentColor" d="M982.36,63.59c-20.31,0-23.77,18.36-25.24,26.21-.31,1.65-2.08,11.19-9.99,11.42h-15.17v-36.18h-12.75v36.18h-6.08c-2.79,0-5.03-.48-6.73-1.44-1.69-.96-3.37-2.64-5.03-5.03.06-.66.11-1.35.15-2.04.03-.7.05-1.38.05-2.04v-20.13h-12.76v19.13c0,3.85-.8,6.74-2.39,8.67-1.59,1.93-4.05,2.89-7.37,2.89h-9.17v-30.69h-12.76v30.69h-28.69v-36.18h-12.85v36.18h-30.53v-36.18h-12.75v36.18h-6.08c-2.79,0-5.03-.48-6.73-1.44-1.69-.96-3.37-2.64-5.03-5.03.06-.66.11-1.35.15-2.04.03-.7.05-1.38.05-2.04v-20.13h-12.75v19.13c0,3.85-.8,6.74-2.39,8.67-1.59,1.93-4.05,2.89-7.37,2.89h-9.17v-30.69h-12.76v30.69h-29.56c3-3.95,4.57-10.47,4.57-15.78,0-23.56-21.81-25.53-26.09-25.53s-26.09,1.97-26.09,25.53c0,5.3,1.57,11.83,4.57,15.78h-32.09s0-36.17,0-36.17h-12.85v36.13l-33.39.05v-60.8h-12.85v73.55s97.23,0,97.37,0c6.32,0,10.84-1.28,15.34-2.14,4.49.87,9.02,2.14,15.34,2.14.26,0,60.16,0,60.16,0,3.65,0,6.79-.63,9.42-1.89,2.62-1.26,4.8-3.05,6.53-5.38,2.52,2.53,5.07,4.37,7.62,5.53,2.56,1.16,5.3,1.74,8.22,1.74h115.13c3.65,0,6.79-.63,9.42-1.89,2.62-1.26,4.8-3.05,6.53-5.38,2.52,2.53,5.06,4.37,7.62,5.53,2.56,1.16,5.3,1.74,8.22,1.74h33.44c5.9,0,11.11-2.14,15.19-6.07,4.82,4.68,12.19,7.4,20.41,7.4,13.68,0,24.81-11.6,24.81-25.86s-11.13-25.86-24.81-25.86ZM659.13,99.08c-10.82-2.13-13.31-9.53-13.31-13.64,0-10.7,10.4-12.77,13.31-12.77s13.31,2.07,13.31,12.77c0,4.1-2.49,11.51-13.31,13.64ZM982.36,102.55c-9.08,0-13.35-5.78-13.44-6.4,0-2.63,1.72-19.6,13.44-19.6,6.53,0,11.85,5.78,11.85,12.9s-5.31,13.1-11.85,13.1Z"/> <g> <path fill="currentColor" d="M606.11,124.42c-4.07,0-7.37,3.3-7.37,7.37s3.3,7.37,7.37,7.37,7.37-3.3,7.37-7.37-3.3-7.37-7.37-7.37Z"/> <path fill="currentColor" d="M587.9,124.42c-4.07,0-7.37,3.3-7.37,7.37s3.3,7.37,7.37,7.37,7.37-3.3,7.37-7.37-3.3-7.37-7.37-7.37Z"/> </g> <circle fill="currentColor" cx="756.73" cy="49.15" r="7.37"/> <circle fill="currentColor" cx="738.53" cy="49.15" r="7.37"/> <circle fill="currentColor" cx="831.11" cy="43.94" r="7.37"/> <circle fill="currentColor" cx="812.9" cy="43.94" r="7.37"/> <circle fill="currentColor" cx="497.18" cy="56.14" r="7.37"/> <circle fill="currentColor" cx="478.97" cy="56.14" r="7.37"/> <circle fill="currentColor" cx="659.13" cy="43.94" r="7.37"/> <path fill="currentColor" d="M517.41,101.22h-46.13c-7.12,0-12.91-5.8-12.91-12.92v-17.77h-12.76v17.77c0,14.16,11.52,25.67,25.67,25.67h58.98s0-48.93,0-48.93h-12.85v36.18Z"/> </g> <polyline fill="currentColor" points="181.31 101.22 181.31 40.42 168.45 40.42 168.45 113.98"/> </g> </g> </symbol> <symbol id="HH_P_ICON" viewBox="0 0 163.93 145.71"> <g> <path fill="currentColor" d="M13.66,145.71c-7.55,0-13.66-6.12-13.66-13.66V13.66C0,6.12,6.12,0,13.66,0s13.66,6.12,13.66,13.66v118.39c0,7.55-6.12,13.66-13.66,13.66Z"/> <path fill="currentColor" d="M59.2,109.29c-7.55,0-13.66-6.12-13.66-13.66v-45.54c0-7.55,6.12-13.66,13.66-13.66s13.66,6.12,13.66,13.66v45.54c0,7.55-6.12,13.66-13.66,13.66Z"/> <path fill="currentColor" d="M104.73,145.71c-7.55,0-13.66-6.12-13.66-13.66V13.66c0-7.55,6.12-13.66,13.66-13.66s13.66,6.12,13.66,13.66v118.39c0,7.55-6.12,13.66-13.66,13.66Z"/> <path fill="currentColor" d="M150.27,109.29c-7.55,0-13.66-6.12-13.66-13.66v-45.54c0-7.55,6.12-13.66,13.66-13.66s13.66,6.12,13.66,13.66v45.54c0,7.55-6.12,13.66-13.66,13.66Z"/> <path fill="#7499c8" d="M36.44,63.75c-5.03,0-9.11-4.08-9.11-9.11v36.43c0-5.03,4.07-9.11,9.1-9.11s9.11,4.08,9.11,9.11v-36.43c0,5.03-4.07,9.11-9.1,9.11Z"/> <path fill="#7499c8" d="M81.97,63.75c-5.03,0-9.11-4.08-9.11-9.11v36.43c0-5.03,4.07-9.11,9.1-9.11s9.11,4.08,9.11,9.11v-36.43c0,5.03-4.07,9.11-9.1,9.11Z"/> <path fill="#7499c8" d="M127.5,63.75c-5.03,0-9.11-4.08-9.11-9.11v36.43c0-5.03,4.07-9.11,9.1-9.11s9.11,4.08,9.11,9.11v-36.43c0,5.03-4.07,9.11-9.1,9.11Z"/> </g> </symbol> </defs> <g id="Layer_1-2" data-name="Layer 1"> <use width="1414.21" height="289.45" transform="scale(.99)" xlink:href="#HH_P_H_Logo_hospitals_"/> </g> </svg></div>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" id="btnAr" aria-pressed="true" onclick="setLang('ar')">AR</button>
+    <button type="button" id="btnEn" aria-pressed="false" onclick="setLang('en')">EN</button>
+  </div>
   <div class="shell">
 
     <header class="band">
-      <div class="lang" role="group" aria-label="Language">
-        <button type="button" id="btnAr" aria-pressed="true" onclick="setLang('ar')">AR</button>
-        <button type="button" id="btnEn" aria-pressed="false" onclick="setLang('en')">EN</button>
-      </div>
       <h1 id="bandTitle">استبيان الملاحظات</h1>
       <p class="band-intro" id="bandIntro"></p>
     </header>
@@ -492,7 +585,7 @@ const T = {
     fItem:"Item name", phItem:"Item name…",
     fMed:"Medication name", phMed:"Medication name…",
     fDevice:"Device name", phDevice:"Device name…",
-    fAlt:"Availability of an alternative", altYes:"Alternative available", altNo:"No alternative", altUnk:"Not known",
+    fAlt:"Availability of an alternative", altYes:"Available Alternative", altNo:"No alternative", altUnk:"Not known",
     fSolution:"Suggested solution", phSolution:"If applicable…",
 
     kReview:"Final step", sReview:"Review your response before submitting",
@@ -572,6 +665,8 @@ function render(){
   const stage = $("stage"), nav = $("nav");
   $("foot").innerHTML = `<i></i><span>${esc(t("foot"))}</span><i></i>`;
   MAX = Math.max(MAX, STEP);
+  /* بعد الصفحة الأولى تُضغط الترويسة على الجوال (العنوان واللغة في سطر واحد) */
+  document.querySelector(".shell").classList.toggle("inner", STEP > 0 || DONE);
   $("bandIntro").innerHTML = (STEP === 0 && !DONE) ? t("intro") : "";
 
   if (DONE){ renderDone(stage, nav); return; }
@@ -689,7 +784,7 @@ function viewType(def){
       <span>${esc(t("yes"))}</span></label>
     <label class="opt-btn${st.ans==="no"?" on nope":""}" data-ans="${k}" data-val="no">
       <input type="radio" name="ans_${k}" value="no"${st.ans==="no"?" checked":""}>
-      <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></span>
+      <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>
       <span>${esc(t("no"))}</span></label>
   </div>`;
 
